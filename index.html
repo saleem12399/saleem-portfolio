@@ -438,6 +438,18 @@
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ---------- SHOWCASE / DETAIL CTA / STRIPS ---------- */
+  .demo-topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+  .demo-topbar .btn{min-height:46px;padding:10px 18px;font-size:14.5px}
+  .detail-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);margin:0 0 22px}
+  .detail-cta.bottom{margin:22px 0 8px}
+  .detail-cta p{margin:0;font-weight:700;font-size:15.5px}
+  .detail-cta .btn{min-height:48px}
+  .byok-strip{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm)}
+  .byok-strip h3{font-size:18px;margin-bottom:14px}
+  .svc-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm)}
+  .svc-cta p{margin:0;flex:1 1 260px;color:var(--ink-2);font-size:15px}
+
   /* ---------- DETAIL VIEWS ---------- */
   .detail{padding:36px 0 10px}
   .back-btn{
@@ -479,7 +491,7 @@
     .demo-tabs{padding:12px 16px 0}
     .contact-box{padding:32px 20px}
     .btn{width:100%}
-    .proj-actions .btn,.hero-ctas .btn,.detail-actions .btn,.nav-links .btn{width:auto}
+    .proj-actions .btn,.hero-ctas .btn,.detail-actions .btn,.nav-links .btn,.demo-topbar .btn,.detail-cta .btn,.svc-cta .btn{width:auto}
     .hero-ctas .btn{flex:1 1 auto}
   }
 </style>
@@ -491,13 +503,11 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#top" data-nav="main">Saleem<span>.</span><small>Web · E-Commerce · AI Automation</small></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#about" data-nav="main">About</a>
-      <a href="#services" data-nav="main">Services</a>
       <a href="#projects" data-nav="main">Projects</a>
-      <a href="#demo" data-nav="main">Agent Dashboard</a>
-      <a href="#approach" data-nav="main">Approach</a>
-      <a href="#audit" data-nav="main">Audit</a>
-      <button class="btn btn-wa wa-cta" type="button" data-msg="general">Discuss Your Project</button>
+      <a href="#services" data-nav="main">Services</a>
+      <a href="#about" data-nav="main">About</a>
+      <a href="#contact" data-nav="main">Contact</a>
+      <button class="btn btn-wa wa-cta" type="button" data-msg="general">Start Your Project</button>
     </nav>
   </div>
 </div>
@@ -510,13 +520,13 @@
   <div class="wrap hero-grid">
     <div>
       <span class="hero-eyebrow"><span class="dot" style="background:#3ecf9a"></span> Saleem — Web Developer &amp; AI Automation Builder</span>
-      <h1>Building Digital Experiences That <em>Move Businesses Forward.</em></h1>
-      <p class="hero-sub">From modern websites and e-commerce platforms to intelligent AI automation solutions, I build digital experiences designed to help businesses grow.</p>
+      <h1>We Build Digital Experiences That <em>Grow Your Business.</em></h1>
+      <p class="hero-sub">From professional websites and e-commerce platforms to intelligent AI automation, we create digital solutions designed around your business goals.</p>
       <div class="hero-ctas">
-        <a class="btn btn-light" href="#projects">Explore My Projects</a>
+        <a class="btn btn-light" href="#projects">Explore Our Work</a>
         <button class="btn btn-wa wa-cta" type="button" data-msg="general">
           <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.25-8.24 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
-          Let&rsquo;s Discuss Your Project
+          Start Your Project
         </button>
       </div>
       <p class="hero-note">Explore everything freely — <b>no sign-up, no forms</b>. When you are ready, one WhatsApp message starts the conversation and I reply personally with a custom quote.</p>
@@ -547,101 +557,20 @@
   </div>
 </header>
 
-<!-- ======================= 2 · ABOUT ======================= -->
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">About</div>
-      <h2>One developer. Design, build, launch — and support.</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-copy">
-        <p>I&rsquo;m <b>Saleem</b> — I design and build websites, online stores and custom web applications for shops and small businesses, and I build AI automation tools that take repetitive work off a business owner&rsquo;s plate.</p>
-        <p>My approach is simple: <b>understand the real problem first, then build exactly what solves it.</b> That is why NEXORA Market is not just a pretty page — it has a working checkout, customer accounts and an admin system. And why the Staff Management App follows the real rules of the shop it runs in: daily wages, chai allowances, leave policy — all inside the system.</p>
-        <p>You talk to me directly, I build it myself, and after launch I stay available for support. <b>No agency, no middlemen, no hand-offs.</b></p>
-      </div>
-      <aside class="about-card" aria-label="At a glance">
-        <h3>At a glance</h3>
-        <div class="fact"><span>What I build</span><b>Websites · Stores · Web Apps · AI Agents</b></div>
-        <div class="fact"><span>Featured work</span><b>4 projects below</b></div>
-        <div class="fact"><span>Live proof</span><b>NEXORA store + Entertaiment Hub Page</b></div>
-        <div class="fact"><span>Pricing</span><b>Custom quote — no fixed price list</b></div>
-        <div class="fact"><span>Contact</span><b>WhatsApp, reply from me personally</b></div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 3 · SERVICES ======================= -->
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">Services</div>
-      <h2>What I can build for your business</h2>
-      <p>Every project is scoped and quoted individually after a short conversation — no fixed price tags, no packages that don&rsquo;t fit. Tell me what you need; I&rsquo;ll tell you honestly what it takes.</p>
-    </div>
-    <div class="svc-grid">
-      <article class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg></div>
-        <h3>Website Development</h3>
-        <p>Complete, fast, mobile-first websites built from scratch — not templates — with clean code you actually own.</p>
-        <div class="benefit"><b>Benefit:</b> a professional online home your customers can trust.</div>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M4 21h16"/></svg></div>
-        <h3>Business Website Design</h3>
-        <p>Polished design for growing businesses — services, galleries, locations and enquiry paths that turn visitors into callers.</p>
-        <div class="benefit"><b>Benefit:</b> look established from day one, even as a small business.</div>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></div>
-        <h3>E-Commerce Development</h3>
-        <p>Full online stores like NEXORA Market — product catalogue, cart, checkout, orders and an admin dashboard to run it all.</p>
-        <div class="benefit"><b>Benefit:</b> sell beyond your shop counter, around the clock.</div>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M8 4h8M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></div>
-        <h3>AI Automation</h3>
-        <p>Custom AI-powered tools that handle repetitive work — content writing, replies, scheduling and reporting — under your control.</p>
-        <div class="benefit"><b>Benefit:</b> hours of routine work handled automatically, every day.</div>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></div>
-        <h3>Social Media Automation</h3>
-        <p>My Facebook Automation Agent: automatic posting, AI-written captions, comment replies, scheduling and real Page insights.</p>
-        <div class="benefit"><b>Benefit:</b> your Page stays active and responsive while you run the business.</div>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
-        <h3>Landing Page Development</h3>
-        <p>Focused, high-converting single pages for a product, offer or campaign — fast to launch, easy to share.</p>
-        <div class="benefit"><b>Benefit:</b> one clear page that drives one clear action.</div>
-      </article>
-      <article class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 4l-2 16"/></svg></div>
-        <h3>Custom Digital Solutions</h3>
-        <p>Systems built around your exact rules — like the staff attendance &amp; payroll app running a real kiryana store.</p>
-        <div class="benefit"><b>Benefit:</b> software that fits your business, not the other way round.</div>
-      </article>
-    </div>
-    <p style="margin-top:22px;font-size:15px;color:var(--ink-2)">Not sure which one you need? <button class="wa-cta" type="button" data-msg="general" style="background:none;border:none;padding:0;color:var(--cobalt);font-weight:700;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Request a Custom Quote on WhatsApp</button> — describe your business in 2–3 lines and I&rsquo;ll recommend the right option.</p>
-  </div>
-</section>
-
 <!-- ======================= 4 · FEATURED PROJECTS ======================= -->
 <section id="projects">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">Featured Projects</div>
       <h2>Four projects — each one separate, each one clear</h2>
-      <p>No mixing, no hunting around. The four projects are listed one by one below, each in its own section with its own colour and number. Jump straight to any project from this list, open its full detail, and the Back button returns you to exactly the same project — not to the top of the page.</p>
+      <p>Four real projects — an online store, a shop management system, a furniture homepage and an AI automation agent. Open any project to see exactly what was built, then message me on WhatsApp to get one like it for your business.</p>
     </div>
     <nav class="proj-index" aria-label="Jump to a project">
       <div class="proj-index-title">Jump straight to a project</div>
       <a class="pidx p-nexora" href="#project-nexora"><span class="n">1</span><span class="t"><b>NEXORA Market</b><small>Online store · Live — open it and shop around</small></span><span class="go">View ↓</span></a>
       <a class="pidx p-staff" href="#project-staff"><span class="n">2</span><span class="t"><b>Staff Management App</b><small>A ONE Kiryana Store · Attendance, payroll &amp; chai — in daily use</small></span><span class="go">View ↓</span></a>
       <a class="pidx p-nova" href="#project-nova"><span class="n">3</span><span class="t"><b>NOVA Living</b><small>Furniture homepage · Design showcase project</small></span><span class="go">View ↓</span></a>
-      <a class="pidx p-agent" href="#project-agent"><span class="n">4</span><span class="t"><b>Facebook AI Automation Agent</b><small>Flagship · Live on the Entertaiment Hub Page, with the live agent dashboard below</small></span><span class="go">View ↓</span></a>
+      <a class="pidx p-agent" href="#project-agent"><span class="n">4</span><span class="t"><b>Facebook AI Automation Agent</b><small>Flagship · Live on the Entertaiment Hub Page — try the live experience below</small></span><span class="go">View ↓</span></a>
     </nav>
     <div class="proj-grid">
 
@@ -686,6 +615,7 @@
           <div class="proj-actions">
             <button class="btn btn-cobalt" type="button" data-open-detail="nexora">Explore Project</button>
             <a class="btn btn-ghost" href="https://nexora-market-nine.vercel.app" target="_blank" rel="noopener">Live Preview ↗</a>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="nexora">Build a Similar Website</button>
           </div>
         </div>
       </article>
@@ -730,7 +660,7 @@
           <p class="fallback-note">Private client system — no public link. Full walkthrough available on WhatsApp.</p>
           <div class="proj-actions">
             <button class="btn btn-cobalt" type="button" data-open-detail="staff">Explore Project</button>
-            <button class="btn btn-wa wa-cta" type="button" data-msg="general">Ask for Walkthrough</button>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="website">Ask for Walkthrough</button>
           </div>
         </div>
       </article>
@@ -768,9 +698,10 @@
             <li>Fully responsive, mobile-first build</li>
           </ul>
           <p class="tech-line"><b>Tech:</b> Responsive HTML / CSS · Brand-led design</p>
-          <p class="fallback-note">No live link yet for this practice project — it is listed honestly in the audit report below.</p>
+          <p class="fallback-note">No live link yet for this practice project — full details are in the project view, and a homepage like this can be built for your business.</p>
           <div class="proj-actions">
             <button class="btn btn-cobalt" type="button" data-open-detail="nova">Explore Project</button>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="website">Build a Similar Website</button>
           </div>
         </div>
       </article>
@@ -816,7 +747,8 @@
           <p class="tech-line"><b>Tech:</b> Meta Graph API · Google Gemini · Scheduling · Comment scanning</p>
           <div class="proj-actions">
             <button class="btn btn-cobalt" type="button" data-open-detail="agent">Explore Project</button>
-            <button class="btn btn-ghost" type="button" data-goto-demo>Open the Agent Dashboard</button>
+            <button class="btn btn-ghost" type="button" data-goto-demo>Try the Live Experience</button>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="agent">Get Your Own AI Automation</button>
             <a class="btn btn-ghost" href="https://www.facebook.com/Entertaimenthubpk" target="_blank" rel="noopener">See It Live on Facebook ↗</a>
           </div>
         </div>
@@ -826,16 +758,21 @@
   </div>
 </section>
 
-<!-- ======================= 5 · INTERACTIVE AI AGENT DEMO ======================= -->
-<section id="demo">
+<!-- ======================= 5 · FACEBOOK AGENT SHOWCASE + DEMO MODE ======================= -->
+<section id="agent-showcase">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">Live Agent Dashboard</div>
-      <h2>The Facebook AI Agent — working dashboard</h2>
-      <p>This is the agent&rsquo;s own working dashboard — the same screens it runs on every day. Check the Page&rsquo;s analytics, browse published and scheduled posts, read the comments, generate a caption or a reply, and schedule a post. Everything is live and clickable — no login needed.</p>
+      <div class="kicker">Flagship Project · Facebook AI Automation Agent</div>
+      <h2>Intelligent Facebook Automation, Designed to Simplify Page Management.</h2>
+      <p>The agent publishes posts, writes titles &amp; descriptions with AI, replies to comments, schedules content and reports real Page insights — live today on the Entertaiment Hub Page (≈18,000 followers), where its posts run every day. Try the interactive experience below: it runs in <b>Demo Mode</b> with sample data — no sign-up, nothing publishes anywhere — then get your own on WhatsApp.</p>
+    </div>
+    <div class="demo-topbar">
+      <a class="btn btn-ghost" href="#projects">← Back to Portfolio</a>
+      <button class="btn btn-wa wa-cta" type="button" data-msg="agent">Get Your Own Facebook Automation Solution</button>
     </div>
 
     <div class="demo-shell" id="demoShell">
+      <div class="demo-banner">Demo Mode — sample Page data · no sign-up · nothing here publishes to a real Page</div>
       <div class="demo-head">
         <div class="demo-page-id">
           <div class="demo-avatar" aria-hidden="true">S</div>
@@ -957,7 +894,95 @@
       </div>
 
     </div>
-    <p style="margin-top:18px;font-size:15px;color:var(--ink-2)">Like what the agent can do? <button class="wa-cta" type="button" data-msg="agent" style="background:none;border:none;padding:0;color:var(--cobalt);font-weight:700;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Ask me about the Facebook Agent on WhatsApp</button> — buyers receive their own private dashboard + Android app after purchase.</p>
+    <div class="demo-topbar" style="margin-top:20px">
+      <button class="btn btn-wa wa-cta" type="button" data-msg="agent">Get Your Own Facebook Automation Solution</button>
+      <a class="btn btn-ghost" href="#projects">← Back to Portfolio</a>
+    </div>
+    <p style="margin-top:6px;font-size:14.5px;color:var(--ink-2)">Buyers receive their own private dashboard + Android app after purchase — the public proof is the Entertaiment Hub Page itself, where the agent&rsquo;s posts are live.</p>
+  </div>
+</section>
+
+<!-- ======================= 3 · SERVICES ======================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Services</div>
+      <h2>What I can build for your business</h2>
+      <p>Every project is scoped and quoted individually after a short conversation — no fixed price tags, no packages that don&rsquo;t fit. Tell me what you need; I&rsquo;ll tell you honestly what it takes.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg></div>
+        <h3>Website Development</h3>
+        <p>Complete, fast, mobile-first websites built from scratch — not templates — with clean code you actually own.</p>
+        <div class="benefit"><b>Benefit:</b> a professional online home your customers can trust.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M4 21h16"/></svg></div>
+        <h3>Business Website Design</h3>
+        <p>Polished design for growing businesses — services, galleries, locations and enquiry paths that turn visitors into callers.</p>
+        <div class="benefit"><b>Benefit:</b> look established from day one, even as a small business.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></div>
+        <h3>E-Commerce Development</h3>
+        <p>Full online stores like NEXORA Market — product catalogue, cart, checkout, orders and an admin dashboard to run it all.</p>
+        <div class="benefit"><b>Benefit:</b> sell beyond your shop counter, around the clock.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M8 4h8M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></div>
+        <h3>AI Automation</h3>
+        <p>Custom AI-powered tools that handle repetitive work — content writing, replies, scheduling and reporting — under your control.</p>
+        <div class="benefit"><b>Benefit:</b> hours of routine work handled automatically, every day.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></div>
+        <h3>Social Media Automation</h3>
+        <p>My Facebook Automation Agent: automatic posting, AI-written captions, comment replies, scheduling and real Page insights.</p>
+        <div class="benefit"><b>Benefit:</b> your Page stays active and responsive while you run the business.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+        <h3>Landing Page Development</h3>
+        <p>Focused, high-converting single pages for a product, offer or campaign — fast to launch, easy to share.</p>
+        <div class="benefit"><b>Benefit:</b> one clear page that drives one clear action.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 4l-2 16"/></svg></div>
+        <h3>Custom Digital Solutions</h3>
+        <p>Systems built around your exact rules — like the staff attendance &amp; payroll app running a real kiryana store.</p>
+        <div class="benefit"><b>Benefit:</b> software that fits your business, not the other way round.</div>
+      </article>
+    </div>
+    <div class="svc-cta">
+      <p>Not sure which one you need? Tell me about your business in 2–3 lines and I&rsquo;ll recommend the right option — with a custom quote, never a fixed price list.</p>
+      <button class="btn btn-wa wa-cta" type="button" data-msg="general">Discuss Your Website</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 2 · ABOUT ======================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">About</div>
+      <h2>One developer. Design, build, launch — and support.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>I&rsquo;m <b>Saleem</b> — I design and build websites, online stores and custom web applications for shops and small businesses, and I build AI automation tools that take repetitive work off a business owner&rsquo;s plate.</p>
+        <p>My approach is simple: <b>understand the real problem first, then build exactly what solves it.</b> That is why NEXORA Market is not just a pretty page — it has a working checkout, customer accounts and an admin system. And why the Staff Management App follows the real rules of the shop it runs in: daily wages, chai allowances, leave policy — all inside the system.</p>
+        <p>You talk to me directly, I build it myself, and after launch I stay available for support. <b>No agency, no middlemen, no hand-offs.</b></p>
+      </div>
+      <aside class="about-card" aria-label="At a glance">
+        <h3>At a glance</h3>
+        <div class="fact"><span>What I build</span><b>Websites · Stores · Web Apps · AI Agents</b></div>
+        <div class="fact"><span>Featured work</span><b>4 projects below</b></div>
+        <div class="fact"><span>Live proof</span><b>NEXORA store + Entertaiment Hub Page</b></div>
+        <div class="fact"><span>Pricing</span><b>Custom quote — no fixed price list</b></div>
+        <div class="fact"><span>Contact</span><b>WhatsApp, reply from me personally</b></div>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -1004,32 +1029,13 @@
 <!-- ======================= BYOK · ZERO OWNER API EXPENSE ======================= -->
 <section id="byok">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">Fair Cost Model</div>
-      <h2>Your AI key, your usage, your bill — never mine</h2>
-      <p>The automation platform runs on a strict <b>Bring Your Own API Key (BYOK)</b> model. I never use my personal API key for customers, and no customer request is ever routed through an owner-funded AI account. The platform owner is not responsible for any customer&rsquo;s AI API bill.</p>
-    </div>
-    <div class="byok-grid">
-      <article class="byok-card">
-        <h3>Start free with Gemini</h3>
-        <p>The Gemini API has a genuine free tier through <b>Google AI Studio</b>: you create your own API key free at aistudio.google.com — <b>no card and no billing account required</b> — and Gemini 3.6 Flash is free of charge on that tier. For most Pages, the free tier is enough to start.</p>
-        <p>If you ever outgrow it, paid use is <span class="big">$0.75 in / $3.75 out</span> per 1M tokens (rising to $1.50 / $7.50 on 1 Jan 2027) — and billing only starts <b>after you choose</b> to link a billing account. Without one, the free tier never sends a bill; over-limit requests simply return an error.</p>
-      </article>
-      <article class="byok-card">
-        <h3>Your key stays yours</h3>
-        <ul class="checks">
-          <li><b>You supply &amp; manage</b> your own AI credentials — replace or remove them any time</li>
-          <li><b>Keys are stored server-side only</b> — never in frontend code, browser storage, logs or public responses</li>
-          <li><b>Each customer is fully separate</b> — own account, data, settings and automation jobs</li>
-          <li><b>Rate limits &amp; usage caps</b> protect you from runaway usage; costs are disclosed before paid operations</li>
-          <li><b>Official Meta authorization only</b> — your Page connects through Meta&rsquo;s own permissions flow</li>
-        </ul>
-      </article>
-      <article class="byok-card">
-        <h3>One honest warning</h3>
-        <p>A consumer <b>Google AI Pro / Ultra subscription does not include API credits</b> — API use is billed and managed separately from any subscription. Don&rsquo;t buy a subscription expecting it to power the agent; a free AI Studio key is the correct starting point.</p>
-        <p>And the agent dashboard on this page? Using it costs nobody anything — your own usage only ever runs on your own key, under your own limits.</p>
-      </article>
+    <div class="byok-strip">
+      <h3>A fair cost model — your AI key, your usage, your bill</h3>
+      <ul class="checks">
+        <li><b>Bring your own key:</b> each customer supplies their own Gemini API key — free to create in Google AI Studio, no card needed to start.</li>
+        <li><b>My key is never used</b> for customer requests, and the owner never pays for a customer&rsquo;s AI usage.</li>
+        <li><b>The experience on this page is free</b> — it runs on sample data and makes no paid AI calls.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -1038,79 +1044,13 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="contact-box">
-      <h2>Let&rsquo;s Build Something Great</h2>
-      <p>Seen a project you like, or want one of your own? Message me on WhatsApp — tell me about your business in a few lines and I&rsquo;ll personally reply with honest advice and a custom quote. No forms, no pressure, no obligation.</p>
+      <h2>Have a Project in Mind?</h2>
+      <p>Let&rsquo;s discuss your requirements and create a digital solution that fits your business. Message me on WhatsApp — tell me about your business in a few lines and I&rsquo;ll personally reply with honest advice and a custom quote. No forms, no pressure, no obligation.</p>
       <button class="btn btn-wa wa-cta" type="button" data-msg="general">
         <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.25-8.24 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
-        Contact Me on WhatsApp
+        Start Your Project on WhatsApp
       </button>
       <p class="small" id="waStatusNote">WhatsApp number: to be configured — the owner will add it here shortly. Every WhatsApp button on this page activates automatically once the number is set.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= AUDIT REPORT (Phase 13) ======================= -->
-<section id="audit">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">Transparency</div>
-      <h2>Build audit &amp; cost report</h2>
-      <p>This portfolio was tested before publishing. Here is exactly what was verified and what things cost — in the open.</p>
-    </div>
-    <div class="audit-grid">
-      <div class="audit-card">
-        <h3>Features implemented</h3>
-        <ul>
-          <li>Premium hero, about, 7 services, technologies, development approach, contact</li>
-          <li>4 featured projects, each with a full in-page detail view and Back to Portfolio</li>
-          <li>Interactive agent dashboard: analytics chart, published &amp; scheduled posts, comments, caption generator, reply generator, post scheduler, pause/resume</li>
-          <li>WhatsApp CTAs throughout + floating button, driven by one CONFIG value</li>
-          <li>BYOK cost model explained with verified Gemini free-tier facts</li>
-        </ul>
-      </div>
-      <div class="audit-card">
-        <h3>Tested successfully</h3>
-        <ul>
-          <li>All navigation links and all four project detail views open and return correctly</li>
-          <li>NEXORA live link and Entertaiment Hub Page link open in a new tab</li>
-          <li>Every dashboard interaction works with zero network calls (verified by design: all data is local)</li>
-          <li>Responsive layout checked at phone and desktop widths — no horizontal overflow</li>
-          <li>No console errors, no broken images (all visuals are inline, no external files)</li>
-        </ul>
-      </div>
-      <div class="audit-card">
-        <h3>Dashboard limitations (honest)</h3>
-        <ul>
-          <li>The dashboard above runs on sample Page data — it never touches a real Facebook Page</li>
-          <li>Captions &amp; replies in the dashboard above are prepared samples, not live AI output</li>
-          <li>The real agent replies to comments by scanning, not instantly (Meta app unpublished)</li>
-          <li>Messenger inbox automation is not part of the agent (permission not connected)</li>
-        </ul>
-      </div>
-      <div class="audit-card">
-        <h3>Remaining missing items</h3>
-        <ul>
-          <li><b>WhatsApp number</b> — placeholder in CONFIG, owner to provide; buttons clearly show &ldquo;to be configured&rdquo; until then</li>
-          <li><b>Staff App public link</b> — none exists; the system is private by design</li>
-          <li><b>NOVA Living live link</b> — none exists yet for this practice project</li>
-        </ul>
-      </div>
-      <div class="audit-card">
-        <h3>Security findings</h3>
-        <ul>
-          <li>No API keys, tokens or credentials anywhere in this page&rsquo;s code</li>
-          <li>The real agent&rsquo;s private dashboard is <b>not linked anywhere</b> — proof is the public Facebook Page only</li>
-          <li>All external links use rel=&ldquo;noopener&rdquo;; the dashboard makes no external requests at all</li>
-          <li>The public dashboard is fully separated from the real private automation system</li>
-        </ul>
-      </div>
-      <div class="audit-card">
-        <h3>Cost &amp; infrastructure audit (BYOK)</h3>
-        <p><b>This portfolio:</b> a single static page — runs on free static hosting, no backend, no database, no paid services. Owner cost: Rs 0.</p>
-        <p><b>API usage verification:</b> the public dashboard makes <b>zero</b> AI or Facebook API calls — owner API expense from visitors: Rs 0, guaranteed by design.</p>
-        <p><b>A client pays:</b> only for their own usage — their own Gemini API key (free tier is enough to start) and their own Meta/Facebook setup. The owner never pays for customer AI usage.</p>
-        <p><b>Deployment readiness:</b> ready to publish as-is; adding the WhatsApp number is a one-line CONFIG change.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -1124,15 +1064,13 @@
         <div style="font-size:13.5px;color:var(--ink-3);margin-top:4px">Websites · E-Commerce · Custom Web Apps · AI Automation</div>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="#about" data-nav="main">About</a>
-        <a href="#services" data-nav="main">Services</a>
         <a href="#projects" data-nav="main">Projects</a>
-        <a href="#demo" data-nav="main">Agent Dashboard</a>
-        <a href="#byok" data-nav="main">Cost Model</a>
+        <a href="#services" data-nav="main">Services</a>
+        <a href="#about" data-nav="main">About</a>
         <a href="#contact" data-nav="main">Contact</a>
       </nav>
     </div>
-    <p class="foot-note">The Sunrise Bakery workspace above (its posts, comments and analytics) is sample Page data used to show the agent&rsquo;s capabilities. Real proof: the NEXORA Market live store and the Entertaiment Hub Facebook Page.</p>
+    <p class="foot-note">The Sunrise Bakery workspace in the agent experience above (its posts, comments and analytics) is sample Page data used to show the agent&rsquo;s capabilities. Real proof: the NEXORA Market live store and the Entertaiment Hub Facebook Page.</p>
   </div>
 </footer>
 </div><!-- /view-main -->
@@ -1146,6 +1084,7 @@
       <h2>NEXORA Market — E-Commerce Platform</h2>
       <p class="sub">A modern e-commerce platform designed to provide a professional online shopping experience: homepage, product listings, product detail pages, a complete shopping flow, and an admin dashboard to run the store.</p>
     </div>
+    <div class="detail-cta"><p>Like this project?</p><button class="btn btn-wa wa-cta" type="button" data-msg="nexora">Build a Similar Website</button> <a class="btn btn-ghost" href="https://nexora-market-nine.vercel.app" target="_blank" rel="noopener">Open Live Preview ↗</a></div>
     <div class="detail-grid">
       <div>
         <div class="detail-card">
@@ -1169,7 +1108,7 @@
           <div class="detail-actions">
             <a class="btn btn-cobalt" href="https://nexora-market-nine.vercel.app" target="_blank" rel="noopener">Open Live Preview ↗</a>
             <a class="btn btn-ghost" href="https://github.com/saleem12399/nexora-market" target="_blank" rel="noopener">View Code on GitHub ↗</a>
-            <button class="btn btn-wa wa-cta" type="button" data-msg="general">Discuss a Store Like This</button>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="nexora">Discuss a Store Like This</button>
           </div>
         </div>
       </div>
@@ -1194,6 +1133,8 @@
         </svg>
       </div>
     </div>
+
+    <div class="detail-cta bottom"><p>Ready to start yours?</p><button class="btn btn-wa wa-cta" type="button" data-msg="nexora">Build a Similar Website</button> <a class="btn btn-ghost" href="https://nexora-market-nine.vercel.app" target="_blank" rel="noopener">Open Live Preview ↗</a><button class="btn btn-ghost" type="button" data-back>← Back to Portfolio</button></div>
   </div>
 </div>
 
@@ -1206,6 +1147,7 @@
       <h2>Staff Management App — A ONE Kiryana Store</h2>
       <p class="sub">A custom web application built around one real shop&rsquo;s exact rules: attendance, payroll, chai tickets and leave — the work that used to take hours of paper-register counting on salary day.</p>
     </div>
+    <div class="detail-cta"><p>Like this project?</p><button class="btn btn-wa wa-cta" type="button" data-msg="website">Request a Walkthrough on WhatsApp</button></div>
     <div class="detail-grid">
       <div>
         <div class="detail-card">
@@ -1227,7 +1169,7 @@
           <p>Built for daily use by non-technical staff: no photos (initials only), no clutter, big touch targets, and separate limited accounts — the manager gets owner-approved permissions, and the hotel wala gets a chai-only account that can do nothing else.</p>
           <p class="fallback-note">Private client system — no public link exists, and none is shown here on purpose. The full walkthrough is available on WhatsApp.</p>
           <div class="detail-actions">
-            <button class="btn btn-wa wa-cta" type="button" data-msg="general">Request Full Walkthrough</button>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="website">Request Full Walkthrough</button>
           </div>
         </div>
       </div>
@@ -1258,6 +1200,8 @@
         </svg>
       </div>
     </div>
+
+    <div class="detail-cta bottom"><p>Ready to start yours?</p><button class="btn btn-wa wa-cta" type="button" data-msg="website">Request a Walkthrough on WhatsApp</button><button class="btn btn-ghost" type="button" data-back>← Back to Portfolio</button></div>
   </div>
 </div>
 
@@ -1270,6 +1214,7 @@
       <h2>NOVA Living — Furniture Homepage</h2>
       <p class="sub">A complete homepage design for a furniture brand — built as a practice project to show exactly what a furniture or home-goods business receives when it orders a website.</p>
     </div>
+    <div class="detail-cta"><p>Like this project?</p><button class="btn btn-wa wa-cta" type="button" data-msg="website">Build a Similar Website</button></div>
     <div class="detail-grid">
       <div>
         <div class="detail-card">
@@ -1289,9 +1234,9 @@
         <div class="detail-card">
           <h3>Design decisions</h3>
           <p>Premium, not noisy: generous whitespace, warm neutrals, and typography that lets the products carry the page — the same restraint a real showroom uses.</p>
-          <p class="fallback-note">No live link exists yet for this practice project. Rather than a broken preview, it is listed as a missing link in the audit report — and a homepage like this can be live for your business within one project.</p>
+          <p class="fallback-note">No live link exists yet for this practice project — a homepage like this can be live for your business within one project.</p>
           <div class="detail-actions">
-            <button class="btn btn-wa wa-cta" type="button" data-msg="general">I Want a Homepage Like This</button>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="website">I Want a Homepage Like This</button>
           </div>
         </div>
       </div>
@@ -1314,6 +1259,8 @@
         </svg>
       </div>
     </div>
+
+    <div class="detail-cta bottom"><p>Ready to start yours?</p><button class="btn btn-wa wa-cta" type="button" data-msg="website">Build a Similar Website</button><button class="btn btn-ghost" type="button" data-back>← Back to Portfolio</button></div>
   </div>
 </div>
 
@@ -1323,9 +1270,10 @@
     <button class="back-btn" type="button" data-back>← Back to Portfolio</button>
     <div class="detail-head">
       <span class="chip live"><span class="dot"></span>Flagship · Live on Entertaiment Hub (≈18,000 followers)</span>
-      <h2>Intelligent Facebook Automation, Powered by AI</h2>
+      <h2>Intelligent Facebook Automation, Designed to Simplify Page Management.</h2>
       <p class="sub">A smart automation platform designed to simplify Facebook Page management, content creation, publishing workflows, and audience engagement. Everything below is a genuine, verified capability of the real agent — nothing is invented.</p>
     </div>
+    <div class="detail-cta"><p>Like this project?</p><button class="btn btn-wa wa-cta" type="button" data-msg="agent">Get Your Own Facebook Automation Solution</button> <a class="btn btn-ghost" href="https://www.facebook.com/Entertaimenthubpk" target="_blank" rel="noopener">See It Live on Facebook ↗</a></div>
     <div class="detail-grid">
       <div>
         <div class="detail-card">
@@ -1347,7 +1295,7 @@
           <p>Comment replies are <b>scan-based, not instant</b> — instant replies stay blocked while the Meta app is unpublished. Bulk delete works on posts the app can access; posts Meta refuses (not created by the app) must be deleted manually. <b>Messenger inbox automation is not included</b> — that permission is not connected, and I won&rsquo;t pretend otherwise.</p>
           <div class="detail-actions">
             <a class="btn btn-cobalt" href="https://www.facebook.com/Entertaimenthubpk" target="_blank" rel="noopener">See the Agent&rsquo;s Live Work — Entertaiment Hub ↗</a>
-            <button class="btn btn-ghost" type="button" data-goto-demo>Open the Agent Dashboard</button>
+            <button class="btn btn-ghost" type="button" data-goto-demo>Try the Live Experience — Demo Mode</button>
             <button class="btn btn-wa wa-cta" type="button" data-msg="agent">I Want This Agent</button>
           </div>
           <p class="demo-note" style="margin-top:14px">Buyers receive their own private dashboard + Android app (FB AutoPilot) with managed setup — that is why there is no public dashboard link anywhere on this page. The public proof is the Page itself: open it and see the agent&rsquo;s live posts.</p>
@@ -1377,6 +1325,7 @@
         </div>
       </div>
     </div>
+    <div class="detail-cta bottom"><p>Ready to start yours?</p><button class="btn btn-wa wa-cta" type="button" data-msg="agent">Get Your Own Facebook Automation Solution</button> <a class="btn btn-ghost" href="https://www.facebook.com/Entertaimenthubpk" target="_blank" rel="noopener">See It Live on Facebook ↗</a><button class="btn btn-ghost" type="button" data-back>← Back to Portfolio</button></div>
   </div>
 </div>
 
@@ -1403,7 +1352,9 @@ var CONFIG = {
   WHATSAPP_NUMBER: "", /* TO BE CONFIGURED — owner will provide the number */
   WHATSAPP_MESSAGES: {
     general: "Hello! I visited your portfolio and would like to discuss a website development project.",
-    agent:   "Hello! I explored your Facebook AI Automation Agent and would like to know more about its features and implementation."
+    nexora:  "Hello! I visited your portfolio and I'm interested in discussing a professional e-commerce website similar to NEXORA MARKET.",
+    website: "Hello! I explored your website project and would like to discuss building a similar website for my business.",
+    agent:   "Hello! I explored your Facebook AI Automation Agent and would like to discuss getting a similar solution."
   },
   PROJECT_LINKS: {
     nexora:   "https://nexora-market-nine.vercel.app",   /* verified live */
@@ -1457,7 +1408,7 @@ bindClicks('[data-nav="main"]', function(){ showView('main'); });
 bindClicks('[data-goto-demo]', function(){
   showView('main');
   setTimeout(function(){
-    var d = document.getElementById('demo');
+    var d = document.getElementById('agent-showcase');
     if (d) d.scrollIntoView({behavior:'smooth', block:'start'});
   }, 30);
 });
