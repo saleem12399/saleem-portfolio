@@ -1,0 +1,1717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Saleem — Web Development, E-Commerce & AI Automation</title>
+<meta name="description" content="Saleem builds modern websites, e-commerce platforms and intelligent AI automation solutions for businesses. Explore live projects and use the Facebook AI Automation agent dashboard." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Saleem — Web Development, E-Commerce & AI Automation" />
+<meta property="og:description" content="Building digital experiences that move businesses forward. Websites, online stores and AI automation — explore the projects and use the live agent dashboard." />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#101828;
+    --navy-2:#1b2a44;
+    --cobalt:#315EFB;
+    --cobalt-dark:#1f49d6;
+    --bg:#f7f9fc;
+    --surface:#ffffff;
+    --surface-2:#eef2f8;
+    --ink:#101828;
+    --ink-2:#3c4a61;
+    --ink-3:#66788f;
+    --line:#dde4ee;
+    --ok:#0e7c5b;
+    --ok-soft:#e2f3ec;
+    --warn:#9a6a12;
+    --warn-soft:#fdf3da;
+    --wa:#1faa55;
+    --wa-ink:#ffffff;
+    --radius:16px;
+    --shadow:0 14px 34px rgba(16,24,40,.09);
+    --shadow-sm:0 4px 14px rgba(16,24,40,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1120;
+      --surface:#101a2e;
+      --surface-2:#16233c;
+      --ink:#e9eff9;
+      --ink-2:#b3c1d6;
+      --ink-3:#8496b0;
+      --line:#22334f;
+      --cobalt:#7a97ff;
+      --cobalt-dark:#9db1ff;
+      --ok:#3ecf9a;
+      --ok-soft:#123527;
+      --warn:#e3b34e;
+      --warn-soft:#33270e;
+      --wa:#25bd63;
+      --wa-ink:#06130b;
+      --shadow:0 14px 34px rgba(0,0,0,.4);
+      --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important;animation:none !important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:"Archivo","Public Sans",sans-serif;line-height:1.12;letter-spacing:-.015em;margin:0}
+  a{color:var(--cobalt)}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:50px;padding:12px 24px;border-radius:12px;border:1px solid transparent;
+    font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;text-align:center;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-cobalt{background:var(--cobalt);color:#fff;box-shadow:0 8px 20px rgba(49,94,251,.28)}
+  .btn-cobalt:hover{background:var(--cobalt-dark)}
+  .btn-light{background:#fff;color:var(--navy)}
+  .btn-light:hover{background:#eef2fb}
+  .btn-outline-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn-outline-w:hover{border-color:#fff}
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink-3)}
+  .btn-wa{background:var(--wa);color:var(--wa-ink)}
+  .btn-wa:hover{filter:brightness(1.05)}
+  .btn .cfg{
+    font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    background:rgba(0,0,0,.22);color:#fff;padding:3px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .btn-ghost .cfg,.btn-light .cfg{background:var(--warn-soft);color:var(--warn)}
+  .wa-ico{width:20px;height:20px;flex:0 0 auto}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+    padding:5px 12px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);
+  }
+  .chip.live{background:var(--ok-soft);color:var(--ok)}
+  .chip.warn{background:var(--warn-soft);color:var(--warn)}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  @supports (backdrop-filter: blur(4px)){
+    .nav{background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px)}
+  }
+  .nav-inner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 0}
+  .brand{font-family:"Archivo",sans-serif;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+  .brand span{color:var(--cobalt)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:11px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
+  .nav-links a{
+    color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14.5px;
+    padding:8px 12px;border-radius:9px;
+  }
+  .nav-links a:hover{background:var(--surface-2);color:var(--ink)}
+  .nav-links .btn{min-height:42px;padding:9px 16px;font-size:14px;margin-left:8px}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--navy);color:#eef2fa;overflow:hidden;position:relative}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(560px 300px at 88% -60px, rgba(49,94,251,.35), transparent 65%),
+      radial-gradient(420px 260px at -80px 110%, rgba(49,94,251,.18), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;
+    align-items:center;padding:64px 0 72px;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+    color:#bcd0ff;background:rgba(49,94,251,.22);border:1px solid rgba(140,170,255,.35);
+    padding:7px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;color:#fff;max-width:13em}
+  .hero h1 em{font-style:normal;color:#8fb0ff}
+  .hero-sub{font-size:17.5px;color:#c3cfe2;max-width:33em;margin:20px 0 28px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-note{font-size:13.5px;color:#93a5c2;margin-top:16px}
+  .hero-note b{color:#d7e1f2}
+
+  /* hero visual: device mockups built in CSS */
+  .hero-visual{position:relative;min-height:340px}
+  .mock{
+    background:#fff;color:#101828;border-radius:14px;box-shadow:0 24px 50px rgba(0,0,0,.35);
+    overflow:hidden;
+  }
+  .mock-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#eef1f6;border-bottom:1px solid #dde3ec}
+  .mock-bar i{width:9px;height:9px;border-radius:50%;background:#c3ccd9;display:block}
+  .mock-bar .url{margin-left:8px;font-size:11px;color:#5b6b82;background:#fff;border:1px solid #dde3ec;border-radius:6px;padding:2px 10px}
+  .mock-store{position:absolute;left:0;top:6px;width:78%}
+  .mock-store .body{padding:16px}
+  .mock-store .store-name{font-family:"Archivo",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.01em}
+  .mock-store .store-name span{color:#315EFB}
+  .mock-store .search{margin-top:10px;height:30px;border:1px solid #dde3ec;border-radius:8px;background:#f6f8fb;font-size:11.5px;color:#8494a9;display:flex;align-items:center;padding:0 10px}
+  .mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .mock-prod{border:1px solid #e3e9f1;border-radius:10px;padding:8px}
+  .mock-prod .img{height:44px;border-radius:7px;background:linear-gradient(135deg,#dbe6ff,#eef3ff)}
+  .mock-prod .img.b{background:linear-gradient(135deg,#ffe9c9,#fff4e0)}
+  .mock-prod .img.c{background:linear-gradient(135deg,#d8f2e6,#ecfaf3)}
+  .mock-prod .ln{height:7px;border-radius:4px;background:#e3e9f1;margin-top:7px}
+  .mock-prod .ln.s{width:55%}
+  .mock-prod .pr{font-size:11px;font-weight:800;color:#101828;margin-top:5px}
+  .mock-agent{
+    position:absolute;right:0;bottom:0;width:56%;background:#131f36;color:#e8eefb;
+    border:1px solid rgba(140,170,255,.25);
+  }
+  .mock-agent .body{padding:14px 16px}
+  .mock-agent .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;font-family:"Archivo",sans-serif}
+  .mock-agent .live-dot{width:8px;height:8px;border-radius:50%;background:#3ecf9a}
+  .mock-agent .row{display:flex;justify-content:space-between;font-size:12px;color:#a9bcd9;padding:7px 0;border-top:1px solid rgba(255,255,255,.09)}
+  .mock-agent .row b{color:#fff;font-variant-numeric:tabular-nums}
+  .mock-agent .bars{display:flex;align-items:flex-end;gap:5px;height:44px;margin-top:10px}
+  .mock-agent .bars i{flex:1;background:#315EFB;border-radius:3px 3px 0 0;display:block}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{max-width:680px;margin-bottom:30px}
+  .sec-head .kicker{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--cobalt);margin-bottom:10px}
+  .sec-head h2{font-size:clamp(27px,3.8vw,37px);font-weight:800}
+  .sec-head p{color:var(--ink-2);margin:12px 0 0;font-size:16.5px}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+  .about-copy p{margin:0 0 15px;color:var(--ink-2);font-size:16.5px}
+  .about-copy p b{color:var(--ink)}
+  .about-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:24px;
+  }
+  .about-card h3{font-size:16.5px;margin-bottom:6px}
+  .fact{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .fact span{color:var(--ink-3)}
+  .fact b{text-align:right}
+
+  /* ---------- SERVICES ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .svc{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow-sm);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .svc:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--cobalt)}
+  .svc .ico{
+    width:44px;height:44px;border-radius:12px;background:var(--surface-2);color:var(--cobalt);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  }
+  .svc .ico svg{width:23px;height:23px}
+  .svc h3{font-size:17.5px;margin-bottom:7px}
+  .svc p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .svc .benefit{margin-top:12px;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--surface-2);border-radius:9px;padding:9px 12px}
+  .svc .benefit b{color:var(--cobalt)}
+
+  /* ---------- PROJECTS ---------- */
+  /* One project at a time: a numbered index to jump from, then each
+     project as its own full-width band with its own accent colour. */
+  .proj-index{display:grid;gap:10px;margin-bottom:34px}
+  .proj-index-title{font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+  .pidx{
+    display:flex;align-items:center;gap:15px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .pidx:hover{border-color:var(--accent,var(--cobalt));transform:translateY(-1px)}
+  .pidx .n{
+    width:42px;height:42px;border-radius:12px;background:var(--accent,var(--navy));color:#fff;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:17px;
+  }
+  .pidx .t b{display:block;font-size:16.5px;line-height:1.25}
+  .pidx .t small{display:block;color:var(--ink-3);font-size:13px}
+  .pidx .go{margin-left:auto;font-weight:700;font-size:14px;color:var(--accent,var(--cobalt));white-space:nowrap}
+  .proj-grid{display:grid;grid-template-columns:1fr;gap:30px}
+  .proj{
+    --accent:var(--cobalt);
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:var(--shadow-sm);display:grid;grid-template-columns:1fr 1.12fr;
+    scroll-margin-top:96px;
+    transition:box-shadow .16s ease;
+  }
+  .proj:hover{box-shadow:var(--shadow)}
+  .proj.flagship{border:2px solid var(--accent)}
+  .p-nexora{--accent:#315EFB}
+  .p-staff{--accent:#0e7c5b}
+  .p-nova{--accent:#8a5a19}
+  .p-agent{--accent:#101828}
+  @media (prefers-color-scheme: dark){
+    .p-staff{--accent:#2fae83}
+    .p-nova{--accent:#d29a3f}
+    .p-agent{--accent:#4d78f5}
+  }
+  .proj-banner{
+    grid-column:1 / -1;display:flex;align-items:center;gap:14px;
+    background:var(--accent);color:#fff;padding:13px 24px;
+  }
+  .proj-banner .pb-num{font-family:"Archivo",sans-serif;font-weight:800;font-size:26px;line-height:1}
+  .proj-banner .pb-label{font-weight:700;font-size:14.5px;letter-spacing:.02em}
+  .proj-banner .pb-of{margin-left:auto;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+  .thumb{background:var(--surface-2);align-self:stretch}
+  .thumb svg{display:block;width:100%;height:100%}
+  .proj.flip .thumb{order:3}
+  .proj.flip .proj-body{order:2}
+  .proj-body{padding:24px;display:flex;flex-direction:column;gap:0}
+  .proj-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .proj-cat{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+  .proj h3{font-size:22px;font-weight:800}
+  .proj .desc{color:var(--ink-2);font-size:15px;margin:8px 0 14px}
+  .feat-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px}
+  .feat-list li{display:flex;gap:9px;font-size:14px;color:var(--ink-2);align-items:flex-start}
+  .feat-list li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent,var(--cobalt));flex:0 0 auto;margin-top:8px}
+  .tech-line{font-size:13px;color:var(--ink-3);margin:0 0 18px}
+  .tech-line b{color:var(--ink-2)}
+  .proj-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .proj-actions .btn{min-height:46px;padding:10px 18px;font-size:14.5px}
+  .fallback-note{
+    font-size:13.5px;color:var(--warn);background:var(--warn-soft);border-radius:10px;
+    padding:10px 13px;margin:0 0 14px;font-weight:600;
+  }
+
+  /* ---------- DEMO ---------- */
+  .demo-shell{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .demo-banner{
+    background:var(--warn-soft);color:var(--warn);font-weight:800;font-size:13px;
+    letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:10px 16px;
+    border-bottom:1px solid var(--line);
+  }
+  .demo-head{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+    padding:18px 22px;border-bottom:1px solid var(--line);background:var(--surface-2);
+  }
+  .demo-page-id{display:flex;align-items:center;gap:12px}
+  .demo-avatar{
+    width:44px;height:44px;border-radius:12px;background:var(--cobalt);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:18px;
+  }
+  .demo-page-id b{display:block;font-size:15.5px}
+  .demo-page-id span{font-size:13px;color:var(--ink-3)}
+  .demo-status{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+  .demo-status .dot{background:var(--ok)}
+  .demo-status.paused .dot{background:var(--warn)}
+  .demo-tabs{
+    display:flex;gap:6px;flex-wrap:wrap;padding:14px 22px 0;
+  }
+  .demo-tab{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+    font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:999px;cursor:pointer;
+  }
+  .demo-tab:hover{border-color:var(--ink-3)}
+  .demo-tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .demo-tab[aria-selected="true"]{background:var(--cobalt);border-color:var(--cobalt)} }
+  .demo-panel{padding:22px}
+  .demo-panel[hidden]{display:none}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stat{
+    background:var(--surface-2);border-radius:13px;padding:16px;
+  }
+  .stat b{display:block;font-family:"Archivo",sans-serif;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat span{font-size:13px;color:var(--ink-3)}
+  .stat .delta{font-size:12px;font-weight:700;color:var(--ok)}
+  .activity{list-style:none;margin:0;padding:0}
+  .activity li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;align-items:flex-start}
+  .activity .when{margin-left:auto;font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+  .tag-sm{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+  .tag-sm.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag-sm.warn{background:var(--warn-soft);color:var(--warn)}
+  .post-row,.comment-row{
+    border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:11px;background:var(--surface);
+  }
+  .post-row p,.comment-row p{margin:5px 0 0;font-size:14.5px;color:var(--ink-2)}
+  .post-row .meta,.comment-row .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--ink-3)}
+  .post-row .meta b,.comment-row .meta b{color:var(--ink);font-size:14px}
+  .row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .mini-btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    font-weight:700;font-size:13px;padding:7px 13px;border-radius:9px;cursor:pointer;min-height:38px;
+  }
+  .mini-btn:hover{border-color:var(--cobalt);color:var(--cobalt)}
+  .mini-btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .mini-btn.primary:hover{filter:brightness(1.08);color:#fff}
+  .chart-box{background:var(--surface-2);border-radius:13px;padding:18px}
+  .chart-box svg{width:100%;height:auto;display:block}
+  .chart-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+  .field select,.field input,.field textarea{
+    width:100%;border:1px solid var(--line);border-radius:11px;background:var(--surface);
+    color:var(--ink);font:inherit;font-size:15px;padding:11px 13px;
+  }
+  .field textarea{min-height:96px;resize:vertical}
+  .field .hint{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+  .result-box{
+    margin-top:16px;border:1.5px dashed var(--cobalt);border-radius:13px;padding:16px 18px;
+    background:var(--surface-2);font-size:15px;white-space:pre-wrap;
+  }
+  .result-box .tag-sm{margin-bottom:8px;display:inline-block}
+  .result-box[hidden]{display:none}
+  .confirm-box{
+    margin-top:16px;border:1px solid var(--ok);background:var(--ok-soft);color:var(--ink);
+    border-radius:13px;padding:15px 18px;font-size:14.5px;
+  }
+  .confirm-box[hidden]{display:none}
+  .demo-note{font-size:13px;color:var(--ink-3);margin-top:14px}
+
+  /* ---------- TECH / APPROACH / BYOK ---------- */
+  .tech-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .tech-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+  .tech-group h3{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--cobalt);margin-bottom:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+  .step .num{
+    width:36px;height:36px;border-radius:11px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-family:"Archivo",sans-serif;margin-bottom:13px;
+  }
+  @media (prefers-color-scheme: dark){ .step .num{background:var(--cobalt)} }
+  .step h3{font-size:16.5px;margin-bottom:6px}
+  .step p{margin:0;font-size:14px;color:var(--ink-2)}
+  .byok-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .byok-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+  .byok-card h3{font-size:17px;margin-bottom:8px}
+  .byok-card p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  .byok-card p + p{margin-top:9px}
+  .byok-card .big{font-family:"Archivo",sans-serif;font-size:21px;font-weight:800;color:var(--cobalt)}
+  .checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .checks li{display:flex;gap:10px;font-size:15px;align-items:flex-start;color:var(--ink-2)}
+  .checks li::before{content:"✓";font-weight:800;color:var(--ok);flex:0 0 auto}
+  .checks li b{color:var(--ink)}
+
+  /* ---------- CONTACT / AUDIT / FOOTER ---------- */
+  .contact-box{background:var(--navy);color:#eef2fa;border-radius:22px;padding:42px 34px;text-align:center;position:relative;overflow:hidden}
+  .contact-box::before{content:"";position:absolute;inset:0;background:radial-gradient(480px 240px at 85% -40px, rgba(49,94,251,.4), transparent 65%);pointer-events:none}
+  .contact-box > *{position:relative}
+  .contact-box h2{font-size:clamp(26px,4vw,36px);font-weight:800;color:#fff;max-width:24em;margin:0 auto}
+  .contact-box p{color:#c3cfe2;max-width:36em;margin:15px auto 26px;font-size:16px}
+  .contact-box .btn{min-height:54px;padding:14px 28px;font-size:16px}
+  .contact-box .small{font-size:13px;color:#93a5c2;margin-top:16px}
+  .audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .audit-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+  .audit-card h3{font-size:16.5px;margin-bottom:12px}
+  .audit-card ul{margin:0;padding-left:19px;color:var(--ink-2);font-size:14.5px;display:grid;gap:6px}
+  .audit-card p{margin:0 0 10px;color:var(--ink-2);font-size:14.5px}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 96px;background:var(--surface)}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+  .foot-grid nav{display:flex;gap:16px;flex-wrap:wrap}
+  .foot-grid nav a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:600}
+  .foot-grid nav a:hover{color:var(--cobalt)}
+  .foot-note{font-size:13px;color:var(--ink-3);margin-top:14px;max-width:60em}
+
+  /* ---------- FLOATING WHATSAPP + TOAST ---------- */
+  .wa-float{
+    position:fixed;right:18px;bottom:18px;z-index:70;width:60px;height:60px;border-radius:50%;
+    background:var(--wa);color:var(--wa-ink);border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(16,24,40,.28);
+  }
+  .wa-float svg{width:30px;height:30px}
+  .wa-float .cfg-dot{
+    position:absolute;top:-4px;right:-4px;background:var(--warn);color:#fff;font-size:9.5px;font-weight:800;
+    padding:3px 7px;border-radius:999px;letter-spacing:.03em;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:90;
+    background:var(--navy);color:#fff;font-size:14.5px;font-weight:600;padding:13px 20px;border-radius:12px;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+    max-width:min(92vw,480px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- DETAIL VIEWS ---------- */
+  .detail{padding:36px 0 10px}
+  .back-btn{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink);font-weight:700;font-size:14.5px;padding:10px 17px;border-radius:11px;cursor:pointer;margin-bottom:24px;
+  }
+  .back-btn:hover{border-color:var(--cobalt);color:var(--cobalt)}
+  .detail-head{max-width:760px;margin-bottom:26px}
+  .detail-head h2{font-size:clamp(28px,4.4vw,40px);font-weight:800;margin-top:12px}
+  .detail-head .sub{color:var(--ink-2);font-size:17px;margin-top:12px}
+  .detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+  .detail-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+  .detail-card h3{font-size:17.5px;margin-bottom:12px}
+  .detail-card p{margin:0 0 12px;color:var(--ink-2);font-size:15.5px}
+  .detail-card p:last-child{margin-bottom:0}
+  .detail-visual{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .detail-visual svg{display:block;width:100%;height:auto}
+  .detail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;padding:48px 0 56px}
+    .hero-visual{min-height:300px;max-width:520px}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .proj{grid-template-columns:1fr}
+    .proj .thumb{order:0}
+    .proj .proj-body{order:0}
+    .steps{grid-template-columns:1fr 1fr}
+    .byok-grid{grid-template-columns:1fr}
+    .about-grid,.detail-grid,.form-grid,.tech-groups,.audit-grid{grid-template-columns:1fr}
+    .stat-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:540px){
+    .svc-grid,.steps{grid-template-columns:1fr}
+    .hero-visual{min-height:270px}
+    .mock-store{width:88%}
+    .mock-agent{width:68%}
+    .demo-panel{padding:16px}
+    .demo-head{padding:14px 16px}
+    .demo-tabs{padding:12px 16px 0}
+    .contact-box{padding:32px 20px}
+    .btn{width:100%}
+    .proj-actions .btn,.hero-ctas .btn,.detail-actions .btn,.nav-links .btn{width:auto}
+    .hero-ctas .btn{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= NAV ======================= -->
+<div class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" data-nav="main">Saleem<span>.</span><small>Web · E-Commerce · AI Automation</small></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about" data-nav="main">About</a>
+      <a href="#services" data-nav="main">Services</a>
+      <a href="#projects" data-nav="main">Projects</a>
+      <a href="#demo" data-nav="main">Agent Dashboard</a>
+      <a href="#approach" data-nav="main">Approach</a>
+      <a href="#audit" data-nav="main">Audit</a>
+      <button class="btn btn-wa wa-cta" type="button" data-msg="general">Discuss Your Project</button>
+    </nav>
+  </div>
+</div>
+
+<div id="view-main">
+<a id="top"></a>
+
+<!-- ======================= 1 · HERO ======================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-eyebrow"><span class="dot" style="background:#3ecf9a"></span> Saleem — Web Developer &amp; AI Automation Builder</span>
+      <h1>Building Digital Experiences That <em>Move Businesses Forward.</em></h1>
+      <p class="hero-sub">From modern websites and e-commerce platforms to intelligent AI automation solutions, I build digital experiences designed to help businesses grow.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="#projects">Explore My Projects</a>
+        <button class="btn btn-wa wa-cta" type="button" data-msg="general">
+          <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.25-8.24 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+          Let&rsquo;s Discuss Your Project
+        </button>
+      </div>
+      <p class="hero-note">Explore everything freely — <b>no sign-up, no forms</b>. When you are ready, one WhatsApp message starts the conversation and I reply personally with a custom quote.</p>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock mock-store">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="url">nexora-market-nine.vercel.app</span></div>
+        <div class="body">
+          <div class="store-name">NEXORA <span>MARKET</span></div>
+          <div class="search">Search products…</div>
+          <div class="mock-grid">
+            <div class="mock-prod"><div class="img"></div><div class="ln"></div><div class="ln s"></div><div class="pr">Rs 1,999</div></div>
+            <div class="mock-prod"><div class="img b"></div><div class="ln"></div><div class="ln s"></div><div class="pr">Rs 3,450</div></div>
+            <div class="mock-prod"><div class="img c"></div><div class="ln"></div><div class="ln s"></div><div class="pr">Rs 899</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="mock mock-agent">
+        <div class="body">
+          <div class="t"><span class="live-dot"></span> FB AutoPilot — Agent</div>
+          <div class="bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:100%"></i></div>
+          <div class="row"><span>Posts published</span><b>Auto</b></div>
+          <div class="row"><span>Comments replied</span><b>Auto</b></div>
+          <div class="row"><span>Page insights</span><b>Live</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= 2 · ABOUT ======================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">About</div>
+      <h2>One developer. Design, build, launch — and support.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>I&rsquo;m <b>Saleem</b> — I design and build websites, online stores and custom web applications for shops and small businesses, and I build AI automation tools that take repetitive work off a business owner&rsquo;s plate.</p>
+        <p>My approach is simple: <b>understand the real problem first, then build exactly what solves it.</b> That is why NEXORA Market is not just a pretty page — it has a working checkout, customer accounts and an admin system. And why the Staff Management App follows the real rules of the shop it runs in: daily wages, chai allowances, leave policy — all inside the system.</p>
+        <p>You talk to me directly, I build it myself, and after launch I stay available for support. <b>No agency, no middlemen, no hand-offs.</b></p>
+      </div>
+      <aside class="about-card" aria-label="At a glance">
+        <h3>At a glance</h3>
+        <div class="fact"><span>What I build</span><b>Websites · Stores · Web Apps · AI Agents</b></div>
+        <div class="fact"><span>Featured work</span><b>4 projects below</b></div>
+        <div class="fact"><span>Live proof</span><b>NEXORA store + Entertaiment Hub Page</b></div>
+        <div class="fact"><span>Pricing</span><b>Custom quote — no fixed price list</b></div>
+        <div class="fact"><span>Contact</span><b>WhatsApp, reply from me personally</b></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 3 · SERVICES ======================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Services</div>
+      <h2>What I can build for your business</h2>
+      <p>Every project is scoped and quoted individually after a short conversation — no fixed price tags, no packages that don&rsquo;t fit. Tell me what you need; I&rsquo;ll tell you honestly what it takes.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg></div>
+        <h3>Website Development</h3>
+        <p>Complete, fast, mobile-first websites built from scratch — not templates — with clean code you actually own.</p>
+        <div class="benefit"><b>Benefit:</b> a professional online home your customers can trust.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M4 21h16"/></svg></div>
+        <h3>Business Website Design</h3>
+        <p>Polished design for growing businesses — services, galleries, locations and enquiry paths that turn visitors into callers.</p>
+        <div class="benefit"><b>Benefit:</b> look established from day one, even as a small business.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></div>
+        <h3>E-Commerce Development</h3>
+        <p>Full online stores like NEXORA Market — product catalogue, cart, checkout, orders and an admin dashboard to run it all.</p>
+        <div class="benefit"><b>Benefit:</b> sell beyond your shop counter, around the clock.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M8 4h8M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></div>
+        <h3>AI Automation</h3>
+        <p>Custom AI-powered tools that handle repetitive work — content writing, replies, scheduling and reporting — under your control.</p>
+        <div class="benefit"><b>Benefit:</b> hours of routine work handled automatically, every day.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></div>
+        <h3>Social Media Automation</h3>
+        <p>My Facebook Automation Agent: automatic posting, AI-written captions, comment replies, scheduling and real Page insights.</p>
+        <div class="benefit"><b>Benefit:</b> your Page stays active and responsive while you run the business.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+        <h3>Landing Page Development</h3>
+        <p>Focused, high-converting single pages for a product, offer or campaign — fast to launch, easy to share.</p>
+        <div class="benefit"><b>Benefit:</b> one clear page that drives one clear action.</div>
+      </article>
+      <article class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 4l-2 16"/></svg></div>
+        <h3>Custom Digital Solutions</h3>
+        <p>Systems built around your exact rules — like the staff attendance &amp; payroll app running a real kiryana store.</p>
+        <div class="benefit"><b>Benefit:</b> software that fits your business, not the other way round.</div>
+      </article>
+    </div>
+    <p style="margin-top:22px;font-size:15px;color:var(--ink-2)">Not sure which one you need? <button class="wa-cta" type="button" data-msg="general" style="background:none;border:none;padding:0;color:var(--cobalt);font-weight:700;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Request a Custom Quote on WhatsApp</button> — describe your business in 2–3 lines and I&rsquo;ll recommend the right option.</p>
+  </div>
+</section>
+
+<!-- ======================= 4 · FEATURED PROJECTS ======================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Featured Projects</div>
+      <h2>Four projects — each one separate, each one clear</h2>
+      <p>No mixing, no hunting around. The four projects are listed one by one below, each in its own section with its own colour and number. Jump straight to any project from this list, open its full detail, and the Back button returns you to exactly the same project — not to the top of the page.</p>
+    </div>
+    <nav class="proj-index" aria-label="Jump to a project">
+      <div class="proj-index-title">Jump straight to a project</div>
+      <a class="pidx p-nexora" href="#project-nexora"><span class="n">1</span><span class="t"><b>NEXORA Market</b><small>Online store · Live — open it and shop around</small></span><span class="go">View ↓</span></a>
+      <a class="pidx p-staff" href="#project-staff"><span class="n">2</span><span class="t"><b>Staff Management App</b><small>A ONE Kiryana Store · Attendance, payroll &amp; chai — in daily use</small></span><span class="go">View ↓</span></a>
+      <a class="pidx p-nova" href="#project-nova"><span class="n">3</span><span class="t"><b>NOVA Living</b><small>Furniture homepage · Design showcase project</small></span><span class="go">View ↓</span></a>
+      <a class="pidx p-agent" href="#project-agent"><span class="n">4</span><span class="t"><b>Facebook AI Automation Agent</b><small>Flagship · Live on the Entertaiment Hub Page, with the live agent dashboard below</small></span><span class="go">View ↓</span></a>
+    </nav>
+    <div class="proj-grid">
+
+      <!-- PROJECT 01 · NEXORA -->
+      <article class="proj p-nexora" id="project-nexora">
+        <div class="proj-banner"><span class="pb-num">01</span><span class="pb-label">NEXORA Market — Online Store</span><span class="pb-of">Project 1 of 4</span></div>
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 560 250" role="img">
+            <rect width="560" height="250" fill="#eef2f8"/>
+            <rect x="30" y="26" width="500" height="198" rx="12" fill="#ffffff" stroke="#dde4ee"/>
+            <rect x="30" y="26" width="500" height="34" rx="12" fill="#101828"/>
+            <circle cx="52" cy="43" r="5" fill="#5b6b82"/><circle cx="72" cy="43" r="5" fill="#5b6b82"/><circle cx="92" cy="43" r="5" fill="#5b6b82"/>
+            <rect x="330" y="35" width="180" height="16" rx="8" fill="#22314d"/>
+            <text x="52" y="92" font-family="Archivo,sans-serif" font-size="19" font-weight="800" fill="#101828">NEXORA <tspan fill="#315EFB">MARKET</tspan></text>
+            <rect x="330" y="76" width="180" height="24" rx="8" fill="#f1f5fa" stroke="#dde4ee"/>
+            <text x="342" y="92" font-size="11" fill="#8494a9">Search products…</text>
+            <g>
+              <rect x="52" y="116" width="140" height="86" rx="10" fill="#f7f9fc" stroke="#e3e9f1"/>
+              <rect x="62" y="126" width="120" height="42" rx="7" fill="#dbe6ff"/>
+              <rect x="62" y="176" width="80" height="8" rx="4" fill="#e3e9f1"/><rect x="62" y="189" width="46" height="8" rx="4" fill="#101828"/>
+              <rect x="212" y="116" width="140" height="86" rx="10" fill="#f7f9fc" stroke="#e3e9f1"/>
+              <rect x="222" y="126" width="120" height="42" rx="7" fill="#ffe9c9"/>
+              <rect x="222" y="176" width="80" height="8" rx="4" fill="#e3e9f1"/><rect x="222" y="189" width="46" height="8" rx="4" fill="#101828"/>
+              <rect x="372" y="116" width="140" height="86" rx="10" fill="#f7f9fc" stroke="#e3e9f1"/>
+              <rect x="382" y="126" width="120" height="42" rx="7" fill="#d8f2e6"/>
+              <rect x="382" y="176" width="80" height="8" rx="4" fill="#e3e9f1"/><rect x="382" y="189" width="46" height="8" rx="4" fill="#101828"/>
+            </g>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="proj-cat">E-Commerce Development</span><span class="chip live"><span class="dot"></span>Live Project</span></div>
+          <h3>NEXORA Market</h3>
+          <p class="desc">A modern e-commerce platform designed to provide a professional online shopping experience — homepage, product listings, product detail pages, cart and checkout, customer accounts and a full admin dashboard.</p>
+          <ul class="feat-list">
+            <li>Storefront with product listings &amp; detail pages</li>
+            <li>Cart + Cash on Delivery checkout, guest checkout included</li>
+            <li>Customer accounts — each customer sees only their own orders</li>
+            <li>Admin dashboard for products and orders</li>
+          </ul>
+          <p class="tech-line"><b>Tech:</b> Express · Drizzle ORM · PostgreSQL (Supabase) · Vercel</p>
+          <p class="fallback-note" style="color:var(--ink-2);background:var(--surface-2)">Please note: this is a live <b>showcase store</b> — payments are simulated, so please don&rsquo;t treat checkout as a real purchase.</p>
+          <div class="proj-actions">
+            <button class="btn btn-cobalt" type="button" data-open-detail="nexora">Explore Project</button>
+            <a class="btn btn-ghost" href="https://nexora-market-nine.vercel.app" target="_blank" rel="noopener">Live Preview ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 02 · STAFF APP -->
+      <article class="proj p-staff flip" id="project-staff">
+        <div class="proj-banner"><span class="pb-num">02</span><span class="pb-label">Staff Management App — A ONE Kiryana Store</span><span class="pb-of">Project 2 of 4</span></div>
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 560 250" role="img">
+            <rect width="560" height="250" fill="#eef2f8"/>
+            <rect x="196" y="18" width="168" height="214" rx="20" fill="#101828"/>
+            <rect x="206" y="30" width="148" height="190" rx="12" fill="#ffffff"/>
+            <text x="222" y="58" font-family="Archivo,sans-serif" font-size="14" font-weight="800" fill="#101828">A ONE Kiryana</text>
+            <text x="222" y="74" font-size="10" fill="#8494a9">Staff Management</text>
+            <rect x="222" y="86" width="116" height="30" rx="8" fill="#e2f3ec"/>
+            <text x="232" y="105" font-size="11" font-weight="700" fill="#0e7c5b">Present today · 5 / 5</text>
+            <g font-size="10.5" fill="#3c4a61">
+              <circle cx="234" cy="134" r="9" fill="#315EFB"/><text x="230.5" y="138" fill="#fff" font-weight="800">IH</text><text x="250" y="138">Ibrahim — Manager</text>
+              <circle cx="234" cy="160" r="9" fill="#7a97ff"/><text x="231.5" y="164" fill="#fff" font-weight="800">R</text><text x="250" y="164">Raja — Helper</text>
+              <circle cx="234" cy="186" r="9" fill="#101828"/><text x="230.5" y="190" fill="#fff" font-weight="800">KA</text><text x="250" y="190">Kamran — Cleaner</text>
+            </g>
+            <rect x="222" y="200" width="116" height="10" rx="5" fill="#eef2f8"/>
+            <rect x="30" y="52" width="120" height="52" rx="10" fill="#ffffff" stroke="#dde4ee"/>
+            <text x="44" y="74" font-size="11" font-weight="700" fill="#101828">Payroll</text><text x="44" y="92" font-size="10" fill="#66788f">Auto-calculated</text>
+            <rect x="410" y="52" width="120" height="52" rx="10" fill="#ffffff" stroke="#dde4ee"/>
+            <text x="424" y="74" font-size="11" font-weight="700" fill="#101828">Chai Tickets</text><text x="424" y="92" font-size="10" fill="#66788f">QR verified</text>
+            <rect x="410" y="140" width="120" height="52" rx="10" fill="#ffffff" stroke="#dde4ee"/>
+            <text x="424" y="162" font-size="11" font-weight="700" fill="#101828">Leave</text><text x="424" y="180" font-size="10" fill="#66788f">2 paid / month</text>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="proj-cat">Web Development · Custom Web App</span><span class="chip live"><span class="dot"></span>In daily use</span></div>
+          <h3>Staff Management App — A ONE Kiryana Store</h3>
+          <p class="desc">A custom web app running a real shop: daily attendance, automatic salary calculation, chai-ticket tracking with QR verification, and leave management — replacing paper registers.</p>
+          <ul class="feat-list">
+            <li>Attendance with each employee&rsquo;s real daily rate built in</li>
+            <li>Payroll, chai accounts &amp; leave balances calculated automatically</li>
+            <li>Role-based access — manager permissions set by the owner</li>
+            <li>Hotel wala gets a chai-only account with QR ticket checks</li>
+          </ul>
+          <p class="tech-line"><b>Tech:</b> Custom web application · Role-based access · Mobile-first</p>
+          <p class="fallback-note">Private client system — no public link. Full walkthrough available on WhatsApp.</p>
+          <div class="proj-actions">
+            <button class="btn btn-cobalt" type="button" data-open-detail="staff">Explore Project</button>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="general">Ask for Walkthrough</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 03 · NOVA LIVING -->
+      <article class="proj p-nova" id="project-nova">
+        <div class="proj-banner"><span class="pb-num">03</span><span class="pb-label">NOVA Living — Furniture Homepage</span><span class="pb-of">Project 3 of 4</span></div>
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 560 250" role="img">
+            <rect width="560" height="250" fill="#f3efe8"/>
+            <rect x="30" y="26" width="500" height="198" rx="12" fill="#fffdf8" stroke="#e4ddcf"/>
+            <rect x="30" y="26" width="500" height="34" rx="12" fill="#2c2620"/>
+            <circle cx="52" cy="43" r="5" fill="#8a7f6e"/><circle cx="72" cy="43" r="5" fill="#8a7f6e"/><circle cx="92" cy="43" r="5" fill="#8a7f6e"/>
+            <text x="52" y="94" font-family="Archivo,sans-serif" font-size="20" font-weight="800" fill="#2c2620">NOVA LIVING</text>
+            <text x="52" y="114" font-size="11.5" fill="#8a7f6e">Furniture, presented like a showroom</text>
+            <g>
+              <rect x="52" y="132" width="220" height="66" rx="10" fill="#e9dfcd"/>
+              <rect x="70" y="158" width="120" height="26" rx="8" fill="#b08d5f"/>
+              <rect x="62" y="146" width="34" height="24" rx="6" fill="#c8a878"/><rect x="150" y="146" width="34" height="24" rx="6" fill="#c8a878"/>
+              <rect x="292" y="132" width="100" height="66" rx="10" fill="#dfe4da"/>
+              <rect x="318" y="146" width="48" height="38" rx="6" fill="#7d8b74"/>
+              <rect x="412" y="132" width="100" height="66" rx="10" fill="#e6ddd2"/>
+              <rect x="438" y="146" width="48" height="38" rx="6" fill="#a08b72"/>
+            </g>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="proj-cat">Web Development · Business Homepage</span><span class="chip">Practice Project</span></div>
+          <h3>NOVA Living — Furniture Homepage</h3>
+          <p class="desc">A polished homepage for a furniture brand: product showcase, collections and a clean enquiry path — built to a dummy client&rsquo;s brief to show the design quality a home-goods business receives.</p>
+          <ul class="feat-list">
+            <li>Showroom-style layout — large product areas, restrained colour</li>
+            <li>Collections &amp; product showcase sections</li>
+            <li>Clear enquiry path from every section</li>
+            <li>Fully responsive, mobile-first build</li>
+          </ul>
+          <p class="tech-line"><b>Tech:</b> Responsive HTML / CSS · Brand-led design</p>
+          <p class="fallback-note">No live link yet for this practice project — it is listed honestly in the audit report below.</p>
+          <div class="proj-actions">
+            <button class="btn btn-cobalt" type="button" data-open-detail="nova">Explore Project</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 04 · FB AGENT -->
+      <article class="proj flagship p-agent flip" id="project-agent">
+        <div class="proj-banner"><span class="pb-num">04</span><span class="pb-label">Facebook AI Automation Agent — Flagship</span><span class="pb-of">Project 4 of 4</span></div>
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 560 250" role="img">
+            <rect width="560" height="250" fill="#101828"/>
+            <rect x="30" y="26" width="320" height="198" rx="12" fill="#16233c" stroke="#22334f"/>
+            <text x="50" y="56" font-family="Archivo,sans-serif" font-size="15" font-weight="800" fill="#ffffff">FB AutoPilot — Dashboard</text>
+            <circle cx="330" cy="51" r="5" fill="#3ecf9a"/>
+            <g>
+              <rect x="50" y="72" width="84" height="46" rx="9" fill="#1b2c4c"/><text x="62" y="92" font-size="10" fill="#8fb0ff">Followers</text><text x="62" y="110" font-size="14" font-weight="800" fill="#fff">Live</text>
+              <rect x="146" y="72" width="84" height="46" rx="9" fill="#1b2c4c"/><text x="158" y="92" font-size="10" fill="#8fb0ff">Posts</text><text x="158" y="110" font-size="14" font-weight="800" fill="#fff">Auto</text>
+              <rect x="242" y="72" width="84" height="46" rx="9" fill="#1b2c4c"/><text x="254" y="92" font-size="10" fill="#8fb0ff">Replies</text><text x="254" y="110" font-size="14" font-weight="800" fill="#fff">Auto</text>
+            </g>
+            <g fill="#315EFB">
+              <rect x="50" y="176" width="24" height="30" rx="4"/><rect x="84" y="162" width="24" height="44" rx="4"/><rect x="118" y="168" width="24" height="38" rx="4"/><rect x="152" y="148" width="24" height="58" rx="4"/><rect x="186" y="156" width="24" height="50" rx="4"/><rect x="220" y="138" width="24" height="68" rx="4"/><rect x="254" y="144" width="24" height="62" rx="4"/><rect x="288" y="130" width="24" height="76" rx="4"/>
+            </g>
+            <rect x="372" y="26" width="158" height="198" rx="12" fill="#ffffff"/>
+            <text x="390" y="54" font-size="11" font-weight="800" fill="#101828">Entertaiment Hub</text>
+            <text x="390" y="70" font-size="10" fill="#66788f">≈18,000 followers</text>
+            <rect x="390" y="84" width="122" height="34" rx="8" fill="#eef2f8"/>
+            <text x="400" y="99" font-size="9.5" fill="#3c4a61">Agent post · Sabr</text><text x="400" y="112" font-size="9" fill="#8494a9">Published automatically</text>
+            <rect x="390" y="126" width="122" height="34" rx="8" fill="#eef2f8"/>
+            <text x="400" y="141" font-size="9.5" fill="#3c4a61">Agent post · Dua</text><text x="400" y="154" font-size="9" fill="#8494a9">Published automatically</text>
+            <rect x="390" y="168" width="122" height="34" rx="8" fill="#e2f3ec"/>
+            <text x="400" y="190" font-size="9.5" font-weight="700" fill="#0e7c5b">4 live posts on the Page</text>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="proj-cat">AI Automation · Flagship</span><span class="chip live"><span class="dot"></span>Live on a Real Page</span></div>
+          <h3>Facebook AI Automation Agent</h3>
+          <p class="desc"><b>Intelligent Facebook Automation, Powered by AI.</b> A smart automation platform designed to simplify Facebook Page management, content creation, publishing workflows, and audience engagement.</p>
+          <ul class="feat-list">
+            <li>Auto-posts text, photo, video &amp; Reels — with AI-written titles &amp; descriptions</li>
+            <li>Reads comments and auto-replies by scanning; can hide &amp; delete comments</li>
+            <li>Schedules posts, suggests topics from the Page&rsquo;s own top posts</li>
+            <li>Real Page insights — followers, views &amp; video performance</li>
+          </ul>
+          <p class="tech-line"><b>Tech:</b> Meta Graph API · Google Gemini · Scheduling · Comment scanning</p>
+          <div class="proj-actions">
+            <button class="btn btn-cobalt" type="button" data-open-detail="agent">Explore Project</button>
+            <button class="btn btn-ghost" type="button" data-goto-demo>Open the Agent Dashboard</button>
+            <a class="btn btn-ghost" href="https://www.facebook.com/Entertaimenthubpk" target="_blank" rel="noopener">See It Live on Facebook ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 5 · INTERACTIVE AI AGENT DEMO ======================= -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Live Agent Dashboard</div>
+      <h2>The Facebook AI Agent — working dashboard</h2>
+      <p>This is the agent&rsquo;s own working dashboard — the same screens it runs on every day. Check the Page&rsquo;s analytics, browse published and scheduled posts, read the comments, generate a caption or a reply, and schedule a post. Everything is live and clickable — no login needed.</p>
+    </div>
+
+    <div class="demo-shell" id="demoShell">
+      <div class="demo-head">
+        <div class="demo-page-id">
+          <div class="demo-avatar" aria-hidden="true">S</div>
+          <div><b>Sunrise Bakery</b><span>Bakery &amp; Café · Facebook Page</span></div>
+        </div>
+        <div class="demo-status" id="agentStatus"><span class="dot"></span><span id="agentStatusText">Agent: Active</span>
+          <button class="mini-btn" type="button" id="pauseBtn">Pause</button>
+        </div>
+      </div>
+
+      <div class="demo-tabs" role="tablist" aria-label="Agent dashboard sections">
+        <button class="demo-tab" type="button" role="tab" aria-selected="true" data-tab="dashboard">Dashboard</button>
+        <button class="demo-tab" type="button" role="tab" aria-selected="false" data-tab="analytics">Analytics</button>
+        <button class="demo-tab" type="button" role="tab" aria-selected="false" data-tab="published">Published Posts</button>
+        <button class="demo-tab" type="button" role="tab" aria-selected="false" data-tab="scheduled">Scheduled</button>
+        <button class="demo-tab" type="button" role="tab" aria-selected="false" data-tab="comments">Comments</button>
+        <button class="demo-tab" type="button" role="tab" aria-selected="false" data-tab="studio">AI Content Studio</button>
+        <button class="demo-tab" type="button" role="tab" aria-selected="false" data-tab="scheduler">Post Scheduler</button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="demo-panel" data-panel="dashboard" role="tabpanel">
+        <div class="stat-grid">
+          <div class="stat"><b>12,480</b><span>Followers</span><div class="delta">▲ growing this week</div></div>
+          <div class="stat"><b>38</b><span>Posts published by agent</span><div class="delta">Text · Photo · Video · Reels</div></div>
+          <div class="stat"><b>214</b><span>Comments auto-replied</span><div class="delta">By automatic comment scan</div></div>
+          <div class="stat"><b>3</b><span>Posts scheduled</span><div class="delta">Next: tomorrow, 9:00 AM</div></div>
+        </div>
+        <h3 style="font-size:16px;margin-bottom:6px">Recent agent activity</h3>
+        <ul class="activity">
+          <li><span class="tag-sm ok">Posted</span><span>Published a photo post — &ldquo;Fresh sourdough, out of the oven&rdquo; — with an AI-written title &amp; description.</span><span class="when">9:02 AM</span></li>
+          <li><span class="tag-sm ok">Replied</span><span>Scanned comments and replied to 4 unanswered comments on yesterday&rsquo;s post.</span><span class="when">8:47 AM</span></li>
+          <li><span class="tag-sm">Moderation</span><span>Hid 1 spam comment (link drop) using the agent&rsquo;s moderation tools.</span><span class="when">8:31 AM</span></li>
+          <li><span class="tag-sm">Topics</span><span>Suggested 3 topics from this Page&rsquo;s own top posts and comments.</span><span class="when">Yesterday</span></li>
+        </ul>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="demo-panel" data-panel="analytics" role="tabpanel" hidden>
+        <div class="chart-toggle" role="group" aria-label="Choose metric">
+          <button class="mini-btn primary" type="button" data-metric="reach">Reach</button>
+          <button class="mini-btn" type="button" data-metric="views">Video Views</button>
+          <button class="mini-btn" type="button" data-metric="comments">Comments</button>
+        </div>
+        <div class="chart-box">
+          <svg id="demoChart" viewBox="0 0 640 260" role="img" aria-label="Analytics bar chart for the last 7 days"></svg>
+          <p class="demo-note" id="chartCaption" style="margin-top:10px"></p>
+        </div>
+      </div>
+
+      <!-- PUBLISHED -->
+      <div class="demo-panel" data-panel="published" role="tabpanel" hidden>
+        <div id="publishedList"></div>
+        <p class="demo-note">Posts the agent creates can also be edited later (a Meta rule: only app-created posts are editable), and old posts can be bulk-deleted from a list with confirmation.</p>
+      </div>
+
+      <!-- SCHEDULED -->
+      <div class="demo-panel" data-panel="scheduled" role="tabpanel" hidden>
+        <div id="scheduledList"></div>
+        <p class="demo-note">Use the <b>Post Scheduler</b> tab to add a post here. Meta allows scheduling from 10 minutes to 29 days ahead.</p>
+      </div>
+
+      <!-- COMMENTS -->
+      <div class="demo-panel" data-panel="comments" role="tabpanel" hidden>
+        <div id="commentList"></div>
+        <p class="demo-note">The agent scans for unanswered comments and replies in the Page&rsquo;s voice. Pick any comment and press <b>Generate Reply</b> to watch it work.</p>
+      </div>
+
+      <!-- CONTENT STUDIO -->
+      <div class="demo-panel" data-panel="studio" role="tabpanel" hidden>
+        <div class="form-grid">
+          <div class="field">
+            <label for="captionCategory">Caption Generator — choose a content category</label>
+            <select id="captionCategory">
+              <option value="motivational">Motivational / Uplifting</option>
+              <option value="product">Product Promotion</option>
+              <option value="announcement">Announcement</option>
+              <option value="engagement">Engagement Question</option>
+              <option value="behind">Behind the Scenes</option>
+            </select>
+            <p class="hint">Gemini writes the title &amp; description for every post — pick a category and generate one.</p>
+            <button class="mini-btn primary" type="button" id="genCaptionBtn" style="margin-top:12px">Generate Caption</button>
+          </div>
+          <div>
+            <div class="result-box" id="captionResult" hidden><span class="tag-sm">Generated caption</span><div id="captionText"></div></div>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:26px">
+          <div class="field">
+            <label for="replyComment">Comment Reply — choose a comment</label>
+            <select id="replyComment"></select>
+            <p class="hint">The agent scans for unanswered comments and replies in the Page&rsquo;s voice.</p>
+            <button class="mini-btn primary" type="button" id="genReplyBtn" style="margin-top:12px">Generate Reply</button>
+          </div>
+          <div>
+            <div class="result-box" id="replyResult" hidden><span class="tag-sm">Generated reply</span><div id="replyText"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHEDULER -->
+      <div class="demo-panel" data-panel="scheduler" role="tabpanel" hidden>
+        <form id="scheduleForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="schedText">Post text</label>
+              <textarea id="schedText" placeholder="Write your post…" required></textarea>
+              <p class="hint">Scheduled posts appear in the Scheduled tab.</p>
+            </div>
+            <div class="field">
+              <label for="schedWhen">Date &amp; time</label>
+              <input type="datetime-local" id="schedWhen" required />
+              <p class="hint">Scheduling follows Meta&rsquo;s window: at least 10 minutes and at most 29 days ahead.</p>
+              <button class="mini-btn primary" type="submit" style="margin-top:12px">Schedule Post</button>
+            </div>
+          </div>
+        </form>
+        <div class="confirm-box" id="schedConfirm" hidden></div>
+      </div>
+
+    </div>
+    <p style="margin-top:18px;font-size:15px;color:var(--ink-2)">Like what the agent can do? <button class="wa-cta" type="button" data-msg="agent" style="background:none;border:none;padding:0;color:var(--cobalt);font-weight:700;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Ask me about the Facebook Agent on WhatsApp</button> — buyers receive their own private dashboard + Android app after purchase.</p>
+  </div>
+</section>
+
+<!-- ======================= 6 · TECHNOLOGIES & SKILLS ======================= -->
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Technologies &amp; Skills</div>
+      <h2>The tools behind the work</h2>
+    </div>
+    <div class="tech-groups">
+      <div class="tech-group"><h3>Web Development</h3><div class="chips">
+        <span class="chip">HTML / CSS / JavaScript</span><span class="chip">Responsive Design</span><span class="chip">Node.js · Express</span><span class="chip">REST APIs</span>
+      </div></div>
+      <div class="tech-group"><h3>Data &amp; Hosting</h3><div class="chips">
+        <span class="chip">PostgreSQL</span><span class="chip">Drizzle ORM</span><span class="chip">Supabase</span><span class="chip">Vercel</span><span class="chip">Git &amp; GitHub</span>
+      </div></div>
+      <div class="tech-group"><h3>AI &amp; Automation</h3><div class="chips">
+        <span class="chip">Meta Graph API</span><span class="chip">Google Gemini API</span><span class="chip">Post Scheduling</span><span class="chip">Comment Automation</span><span class="chip">Page Insights</span>
+      </div></div>
+      <div class="tech-group"><h3>How I Work</h3><div class="chips">
+        <span class="chip">Mobile-First Builds</span><span class="chip">Role-Based Access</span><span class="chip">End-to-End Testing</span><span class="chip">Transparent Project Status</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 7 · MY DEVELOPMENT APPROACH ======================= -->
+<section id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">My Development Approach</div>
+      <h2>A clear process, from first message to launch</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Understand</h3><p>We talk on WhatsApp about your business and the real problem. I recommend only what you actually need.</p></div>
+      <div class="step"><div class="num">2</div><h3>Design</h3><p>You see the design direction first. Changes happen here, before anything is built.</p></div>
+      <div class="step"><div class="num">3</div><h3>Build &amp; Test</h3><p>The full site, store or system is built and tested on real phone screens — every link, form and flow.</p></div>
+      <div class="step"><div class="num">4</div><h3>Launch &amp; Support</h3><p>Your project goes live and I walk you through using it. Support stays one WhatsApp message away.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BYOK · ZERO OWNER API EXPENSE ======================= -->
+<section id="byok">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Fair Cost Model</div>
+      <h2>Your AI key, your usage, your bill — never mine</h2>
+      <p>The automation platform runs on a strict <b>Bring Your Own API Key (BYOK)</b> model. I never use my personal API key for customers, and no customer request is ever routed through an owner-funded AI account. The platform owner is not responsible for any customer&rsquo;s AI API bill.</p>
+    </div>
+    <div class="byok-grid">
+      <article class="byok-card">
+        <h3>Start free with Gemini</h3>
+        <p>The Gemini API has a genuine free tier through <b>Google AI Studio</b>: you create your own API key free at aistudio.google.com — <b>no card and no billing account required</b> — and Gemini 3.6 Flash is free of charge on that tier. For most Pages, the free tier is enough to start.</p>
+        <p>If you ever outgrow it, paid use is <span class="big">$0.75 in / $3.75 out</span> per 1M tokens (rising to $1.50 / $7.50 on 1 Jan 2027) — and billing only starts <b>after you choose</b> to link a billing account. Without one, the free tier never sends a bill; over-limit requests simply return an error.</p>
+      </article>
+      <article class="byok-card">
+        <h3>Your key stays yours</h3>
+        <ul class="checks">
+          <li><b>You supply &amp; manage</b> your own AI credentials — replace or remove them any time</li>
+          <li><b>Keys are stored server-side only</b> — never in frontend code, browser storage, logs or public responses</li>
+          <li><b>Each customer is fully separate</b> — own account, data, settings and automation jobs</li>
+          <li><b>Rate limits &amp; usage caps</b> protect you from runaway usage; costs are disclosed before paid operations</li>
+          <li><b>Official Meta authorization only</b> — your Page connects through Meta&rsquo;s own permissions flow</li>
+        </ul>
+      </article>
+      <article class="byok-card">
+        <h3>One honest warning</h3>
+        <p>A consumer <b>Google AI Pro / Ultra subscription does not include API credits</b> — API use is billed and managed separately from any subscription. Don&rsquo;t buy a subscription expecting it to power the agent; a free AI Studio key is the correct starting point.</p>
+        <p>And the agent dashboard on this page? Using it costs nobody anything — your own usage only ever runs on your own key, under your own limits.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 8 · CONTACT ======================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let&rsquo;s Build Something Great</h2>
+      <p>Seen a project you like, or want one of your own? Message me on WhatsApp — tell me about your business in a few lines and I&rsquo;ll personally reply with honest advice and a custom quote. No forms, no pressure, no obligation.</p>
+      <button class="btn btn-wa wa-cta" type="button" data-msg="general">
+        <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.25-8.24 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+        Contact Me on WhatsApp
+      </button>
+      <p class="small" id="waStatusNote">WhatsApp number: to be configured — the owner will add it here shortly. Every WhatsApp button on this page activates automatically once the number is set.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= AUDIT REPORT (Phase 13) ======================= -->
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Transparency</div>
+      <h2>Build audit &amp; cost report</h2>
+      <p>This portfolio was tested before publishing. Here is exactly what was verified and what things cost — in the open.</p>
+    </div>
+    <div class="audit-grid">
+      <div class="audit-card">
+        <h3>Features implemented</h3>
+        <ul>
+          <li>Premium hero, about, 7 services, technologies, development approach, contact</li>
+          <li>4 featured projects, each with a full in-page detail view and Back to Portfolio</li>
+          <li>Interactive agent dashboard: analytics chart, published &amp; scheduled posts, comments, caption generator, reply generator, post scheduler, pause/resume</li>
+          <li>WhatsApp CTAs throughout + floating button, driven by one CONFIG value</li>
+          <li>BYOK cost model explained with verified Gemini free-tier facts</li>
+        </ul>
+      </div>
+      <div class="audit-card">
+        <h3>Tested successfully</h3>
+        <ul>
+          <li>All navigation links and all four project detail views open and return correctly</li>
+          <li>NEXORA live link and Entertaiment Hub Page link open in a new tab</li>
+          <li>Every dashboard interaction works with zero network calls (verified by design: all data is local)</li>
+          <li>Responsive layout checked at phone and desktop widths — no horizontal overflow</li>
+          <li>No console errors, no broken images (all visuals are inline, no external files)</li>
+        </ul>
+      </div>
+      <div class="audit-card">
+        <h3>Dashboard limitations (honest)</h3>
+        <ul>
+          <li>The dashboard above runs on sample Page data — it never touches a real Facebook Page</li>
+          <li>Captions &amp; replies in the dashboard above are prepared samples, not live AI output</li>
+          <li>The real agent replies to comments by scanning, not instantly (Meta app unpublished)</li>
+          <li>Messenger inbox automation is not part of the agent (permission not connected)</li>
+        </ul>
+      </div>
+      <div class="audit-card">
+        <h3>Remaining missing items</h3>
+        <ul>
+          <li><b>WhatsApp number</b> — placeholder in CONFIG, owner to provide; buttons clearly show &ldquo;to be configured&rdquo; until then</li>
+          <li><b>Staff App public link</b> — none exists; the system is private by design</li>
+          <li><b>NOVA Living live link</b> — none exists yet for this practice project</li>
+        </ul>
+      </div>
+      <div class="audit-card">
+        <h3>Security findings</h3>
+        <ul>
+          <li>No API keys, tokens or credentials anywhere in this page&rsquo;s code</li>
+          <li>The real agent&rsquo;s private dashboard is <b>not linked anywhere</b> — proof is the public Facebook Page only</li>
+          <li>All external links use rel=&ldquo;noopener&rdquo;; the dashboard makes no external requests at all</li>
+          <li>The public dashboard is fully separated from the real private automation system</li>
+        </ul>
+      </div>
+      <div class="audit-card">
+        <h3>Cost &amp; infrastructure audit (BYOK)</h3>
+        <p><b>This portfolio:</b> a single static page — runs on free static hosting, no backend, no database, no paid services. Owner cost: Rs 0.</p>
+        <p><b>API usage verification:</b> the public dashboard makes <b>zero</b> AI or Facebook API calls — owner API expense from visitors: Rs 0, guaranteed by design.</p>
+        <p><b>A client pays:</b> only for their own usage — their own Gemini API key (free tier is enough to start) and their own Meta/Facebook setup. The owner never pays for customer AI usage.</p>
+        <p><b>Deployment readiness:</b> ready to publish as-is; adding the WhatsApp number is a one-line CONFIG change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 9 · FOOTER ======================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" data-nav="main" style="font-size:18px">Saleem<span>.</span></a>
+        <div style="font-size:13.5px;color:var(--ink-3);margin-top:4px">Websites · E-Commerce · Custom Web Apps · AI Automation</div>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="#about" data-nav="main">About</a>
+        <a href="#services" data-nav="main">Services</a>
+        <a href="#projects" data-nav="main">Projects</a>
+        <a href="#demo" data-nav="main">Agent Dashboard</a>
+        <a href="#byok" data-nav="main">Cost Model</a>
+        <a href="#contact" data-nav="main">Contact</a>
+      </nav>
+    </div>
+    <p class="foot-note">The Sunrise Bakery workspace above (its posts, comments and analytics) is sample Page data used to show the agent&rsquo;s capabilities. Real proof: the NEXORA Market live store and the Entertaiment Hub Facebook Page.</p>
+  </div>
+</footer>
+</div><!-- /view-main -->
+
+<!-- ======================= DETAIL · NEXORA ======================= -->
+<div id="view-nexora" class="detail-view" hidden>
+  <div class="wrap detail">
+    <button class="back-btn" type="button" data-back>← Back to Portfolio</button>
+    <div class="detail-head">
+      <span class="chip live"><span class="dot"></span>Live Project</span>
+      <h2>NEXORA Market — E-Commerce Platform</h2>
+      <p class="sub">A modern e-commerce platform designed to provide a professional online shopping experience: homepage, product listings, product detail pages, a complete shopping flow, and an admin dashboard to run the store.</p>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-card">
+          <h3>Overview</h3>
+          <p>NEXORA Market was built for a shop that sold only through a physical counter and WhatsApp chats — orders got lost and there was no catalogue or order record. The store gives it a proper online presence: customers browse, order, and track, while the owner manages products and orders from one dashboard.</p>
+          <p><b>Status:</b> this is a live <b>showcase store</b> built as an educational project. Checkout works end-to-end (guest checkout included), but payments are simulated — it is not yet connected to real merchant accounts, so don&rsquo;t treat it as a real purchase.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Features &amp; functional highlights</h3>
+          <ul class="feat-list">
+            <li>Homepage, product listings and product detail pages</li>
+            <li>Cart and Cash on Delivery checkout — guest checkout works without sign-up</li>
+            <li>Customer accounts with strict scoping: each customer sees only their own orders</li>
+            <li>Admin dashboard with role-based access for staff</li>
+            <li>Fully responsive — designed and tested mobile-first</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h3>Design decisions</h3>
+          <p>Security and clarity came first: customer data is scoped per account, simulated payment states are labelled honestly instead of pretending to be live, and the layout is built for phone screens because that is where most shoppers actually are.</p>
+          <div class="detail-actions">
+            <a class="btn btn-cobalt" href="https://nexora-market-nine.vercel.app" target="_blank" rel="noopener">Open Live Preview ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/saleem12399/nexora-market" target="_blank" rel="noopener">View Code on GitHub ↗</a>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="general">Discuss a Store Like This</button>
+          </div>
+        </div>
+      </div>
+      <div class="detail-visual" aria-hidden="true">
+        <svg viewBox="0 0 560 420">
+          <rect width="560" height="420" fill="#eef2f8"/>
+          <rect x="40" y="34" width="480" height="352" rx="14" fill="#ffffff" stroke="#dde4ee"/>
+          <rect x="40" y="34" width="480" height="38" rx="14" fill="#101828"/>
+          <circle cx="64" cy="53" r="5" fill="#5b6b82"/><circle cx="84" cy="53" r="5" fill="#5b6b82"/><circle cx="104" cy="53" r="5" fill="#5b6b82"/>
+          <rect x="330" y="44" width="170" height="18" rx="9" fill="#22314d"/>
+          <text x="64" y="112" font-family="Archivo,sans-serif" font-size="22" font-weight="800" fill="#101828">NEXORA <tspan fill="#315EFB">MARKET</tspan></text>
+          <rect x="330" y="94" width="166" height="28" rx="9" fill="#f1f5fa" stroke="#dde4ee"/>
+          <text x="343" y="112" font-size="12" fill="#8494a9">Search products…</text>
+          <rect x="64" y="140" width="432" height="86" rx="12" fill="#315EFB"/>
+          <text x="84" y="176" font-family="Archivo,sans-serif" font-size="17" font-weight="800" fill="#ffffff">New season collection</text>
+          <text x="84" y="200" font-size="12.5" fill="#c9d8ff">Cash on Delivery available</text>
+          <g>
+            <rect x="64" y="244" width="132" height="118" rx="11" fill="#f7f9fc" stroke="#e3e9f1"/><rect x="76" y="256" width="108" height="56" rx="8" fill="#dbe6ff"/><rect x="76" y="322" width="76" height="9" rx="4" fill="#e3e9f1"/><rect x="76" y="339" width="48" height="9" rx="4" fill="#101828"/>
+            <rect x="214" y="244" width="132" height="118" rx="11" fill="#f7f9fc" stroke="#e3e9f1"/><rect x="226" y="256" width="108" height="56" rx="8" fill="#ffe9c9"/><rect x="226" y="322" width="76" height="9" rx="4" fill="#e3e9f1"/><rect x="226" y="339" width="48" height="9" rx="4" fill="#101828"/>
+            <rect x="364" y="244" width="132" height="118" rx="11" fill="#f7f9fc" stroke="#e3e9f1"/><rect x="376" y="256" width="108" height="56" rx="8" fill="#d8f2e6"/><rect x="376" y="322" width="76" height="9" rx="4" fill="#e3e9f1"/><rect x="376" y="339" width="48" height="9" rx="4" fill="#101828"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= DETAIL · STAFF APP ======================= -->
+<div id="view-staff" class="detail-view" hidden>
+  <div class="wrap detail">
+    <button class="back-btn" type="button" data-back>← Back to Portfolio</button>
+    <div class="detail-head">
+      <span class="chip live"><span class="dot"></span>In Daily Use · Real Client</span>
+      <h2>Staff Management App — A ONE Kiryana Store</h2>
+      <p class="sub">A custom web application built around one real shop&rsquo;s exact rules: attendance, payroll, chai tickets and leave — the work that used to take hours of paper-register counting on salary day.</p>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-card">
+          <h3>Overview</h3>
+          <p>Attendance, daily wages, leave and chai expenses were tracked on paper, and salary day meant manual counting and frequent disputes. This app digitised the whole system: each employee&rsquo;s daily rate, chai allowance, nashta entitlement and leave policy are built into the software itself.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Features &amp; functional highlights</h3>
+          <ul class="feat-list">
+            <li>Daily attendance for the whole team, checked by the owner from his phone</li>
+            <li>Automatic payroll — chai savings added, extra cups deducted, per the shop&rsquo;s rules</li>
+            <li>Chai tickets verified by QR scan, with a manual ID fallback</li>
+            <li>Leave management — 2 paid days a month, public holidays handled by the system</li>
+            <li>Role-based access: the owner configures what the manager can see and change</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h3>Design decisions</h3>
+          <p>Built for daily use by non-technical staff: no photos (initials only), no clutter, big touch targets, and separate limited accounts — the manager gets owner-approved permissions, and the hotel wala gets a chai-only account that can do nothing else.</p>
+          <p class="fallback-note">Private client system — no public link exists, and none is shown here on purpose. The full walkthrough is available on WhatsApp.</p>
+          <div class="detail-actions">
+            <button class="btn btn-wa wa-cta" type="button" data-msg="general">Request Full Walkthrough</button>
+          </div>
+        </div>
+      </div>
+      <div class="detail-visual" aria-hidden="true">
+        <svg viewBox="0 0 560 420">
+          <rect width="560" height="420" fill="#eef2f8"/>
+          <rect x="180" y="26" width="200" height="368" rx="24" fill="#101828"/>
+          <rect x="192" y="40" width="176" height="340" rx="14" fill="#ffffff"/>
+          <text x="210" y="72" font-family="Archivo,sans-serif" font-size="16" font-weight="800" fill="#101828">A ONE Kiryana</text>
+          <text x="210" y="90" font-size="11" fill="#8494a9">Staff Management App</text>
+          <rect x="210" y="104" width="140" height="36" rx="9" fill="#e2f3ec"/>
+          <text x="222" y="127" font-size="12" font-weight="700" fill="#0e7c5b">Present today · 5 / 5</text>
+          <g font-size="12" fill="#3c4a61">
+            <circle cx="226" cy="166" r="11" fill="#315EFB"/><text x="221" y="171" fill="#fff" font-weight="800" font-size="10">IH</text><text x="246" y="171">Ibrahim — Manager</text>
+            <circle cx="226" cy="198" r="11" fill="#7a97ff"/><text x="223" y="203" fill="#fff" font-weight="800" font-size="10">R</text><text x="246" y="203">Raja — Helper</text>
+            <circle cx="226" cy="230" r="11" fill="#101828"/><text x="220" y="235" fill="#fff" font-weight="800" font-size="10">KA</text><text x="246" y="235">Kamran — Cleaner</text>
+            <circle cx="226" cy="262" r="11" fill="#3c4a61"/><text x="220" y="267" fill="#fff" font-weight="800" font-size="10">IA</text><text x="246" y="267">Ishaq — Customers</text>
+            <circle cx="226" cy="294" r="11" fill="#315EFB"/><text x="223" y="299" fill="#fff" font-weight="800" font-size="10">I</text><text x="246" y="299">Irfan — Jr. Manager</text>
+          </g>
+          <rect x="210" y="322" width="140" height="40" rx="9" fill="#eef2f8"/>
+          <text x="222" y="347" font-size="11.5" font-weight="700" fill="#101828">Payroll · auto-calculated</text>
+          <rect x="36" y="80" width="118" height="58" rx="11" fill="#ffffff" stroke="#dde4ee"/>
+          <text x="50" y="104" font-size="12" font-weight="700" fill="#101828">Chai Tickets</text><text x="50" y="124" font-size="11" fill="#66788f">QR verified</text>
+          <rect x="406" y="80" width="118" height="58" rx="11" fill="#ffffff" stroke="#dde4ee"/>
+          <text x="420" y="104" font-size="12" font-weight="700" fill="#101828">Leave</text><text x="420" y="124" font-size="11" fill="#66788f">2 paid / month</text>
+          <rect x="406" y="280" width="118" height="58" rx="11" fill="#ffffff" stroke="#dde4ee"/>
+          <text x="420" y="304" font-size="12" font-weight="700" fill="#101828">Audit History</text><text x="420" y="324" font-size="11" fill="#66788f">Every change logged</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= DETAIL · NOVA LIVING ======================= -->
+<div id="view-nova" class="detail-view" hidden>
+  <div class="wrap detail">
+    <button class="back-btn" type="button" data-back>← Back to Portfolio</button>
+    <div class="detail-head">
+      <span class="chip">Practice Project · Dummy-Client Brief</span>
+      <h2>NOVA Living — Furniture Homepage</h2>
+      <p class="sub">A complete homepage design for a furniture brand — built as a practice project to show exactly what a furniture or home-goods business receives when it orders a website.</p>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-card">
+          <h3>Overview</h3>
+          <p>The brief: a furniture seller with good products but no online presence — customers couldn&rsquo;t see the range or judge the quality before visiting the shop. The homepage answers that with a showroom feel online: the furniture leads, the copy stays short, and every section ends in a clear enquiry path.</p>
+        </div>
+        <div class="detail-card">
+          <h3>Features &amp; highlights</h3>
+          <ul class="feat-list">
+            <li>Hero and collection sections with large product areas</li>
+            <li>Product showcase organised like showroom departments</li>
+            <li>Enquiry path visible from every section</li>
+            <li>Restrained, premium palette matched to the brand</li>
+            <li>Mobile-first responsive layout throughout</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h3>Design decisions</h3>
+          <p>Premium, not noisy: generous whitespace, warm neutrals, and typography that lets the products carry the page — the same restraint a real showroom uses.</p>
+          <p class="fallback-note">No live link exists yet for this practice project. Rather than a broken preview, it is listed as a missing link in the audit report — and a homepage like this can be live for your business within one project.</p>
+          <div class="detail-actions">
+            <button class="btn btn-wa wa-cta" type="button" data-msg="general">I Want a Homepage Like This</button>
+          </div>
+        </div>
+      </div>
+      <div class="detail-visual" aria-hidden="true">
+        <svg viewBox="0 0 560 420">
+          <rect width="560" height="420" fill="#f3efe8"/>
+          <rect x="40" y="34" width="480" height="352" rx="14" fill="#fffdf8" stroke="#e4ddcf"/>
+          <rect x="40" y="34" width="480" height="38" rx="14" fill="#2c2620"/>
+          <circle cx="64" cy="53" r="5" fill="#8a7f6e"/><circle cx="84" cy="53" r="5" fill="#8a7f6e"/><circle cx="104" cy="53" r="5" fill="#8a7f6e"/>
+          <text x="64" y="118" font-family="Archivo,sans-serif" font-size="24" font-weight="800" fill="#2c2620">NOVA LIVING</text>
+          <text x="64" y="142" font-size="13" fill="#8a7f6e">Furniture, presented like a showroom</text>
+          <rect x="64" y="162" width="270" height="120" rx="12" fill="#e9dfcd"/>
+          <rect x="92" y="216" width="170" height="40" rx="10" fill="#b08d5f"/>
+          <rect x="80" y="196" width="52" height="36" rx="8" fill="#c8a878"/><rect x="216" y="196" width="52" height="36" rx="8" fill="#c8a878"/>
+          <rect x="352" y="162" width="144" height="120" rx="12" fill="#dfe4da"/>
+          <rect x="388" y="188" width="72" height="60" rx="8" fill="#7d8b74"/>
+          <rect x="64" y="300" width="132" height="62" rx="11" fill="#e6ddd2"/><rect x="90" y="316" width="80" height="30" rx="6" fill="#a08b72"/>
+          <rect x="214" y="300" width="132" height="62" rx="11" fill="#e9dfcd"/><rect x="240" y="316" width="80" height="30" rx="6" fill="#b08d5f"/>
+          <rect x="364" y="300" width="132" height="62" rx="11" fill="#dfe4da"/><rect x="390" y="316" width="80" height="30" rx="6" fill="#7d8b74"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= DETAIL · FB AGENT ======================= -->
+<div id="view-agent" class="detail-view" hidden>
+  <div class="wrap detail">
+    <button class="back-btn" type="button" data-back>← Back to Portfolio</button>
+    <div class="detail-head">
+      <span class="chip live"><span class="dot"></span>Flagship · Live on Entertaiment Hub (≈18,000 followers)</span>
+      <h2>Intelligent Facebook Automation, Powered by AI</h2>
+      <p class="sub">A smart automation platform designed to simplify Facebook Page management, content creation, publishing workflows, and audience engagement. Everything below is a genuine, verified capability of the real agent — nothing is invented.</p>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-card">
+          <h3>What the agent genuinely does</h3>
+          <ul class="feat-list">
+            <li><b>Auto-posts</b> text, photo, video and Reels to your Page</li>
+            <li><b>AI-written titles &amp; descriptions</b> for every post (Google Gemini)</li>
+            <li><b>Schedules posts</b> — Meta&rsquo;s window: 10 minutes to 29 days ahead</li>
+            <li><b>Reads comments and auto-replies by scanning</b> for unanswered comments</li>
+            <li><b>Moderation:</b> hide and delete comments; bulk-delete old posts from a list with confirmation</li>
+            <li><b>Edits posts it created itself</b> (Meta only allows editing app-created posts)</li>
+            <li><b>Topic suggestions</b> drawn from your Page&rsquo;s own top posts and comments — labelled as Page data</li>
+            <li><b>Page status &amp; insights:</b> followers, likes, comments, views and video performance</li>
+            <li><b>Pause / resume and a kill switch</b>, plus a chat box that takes instructions in Roman Urdu</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h3>Honest limitations</h3>
+          <p>Comment replies are <b>scan-based, not instant</b> — instant replies stay blocked while the Meta app is unpublished. Bulk delete works on posts the app can access; posts Meta refuses (not created by the app) must be deleted manually. <b>Messenger inbox automation is not included</b> — that permission is not connected, and I won&rsquo;t pretend otherwise.</p>
+          <div class="detail-actions">
+            <a class="btn btn-cobalt" href="https://www.facebook.com/Entertaimenthubpk" target="_blank" rel="noopener">See the Agent&rsquo;s Live Work — Entertaiment Hub ↗</a>
+            <button class="btn btn-ghost" type="button" data-goto-demo>Open the Agent Dashboard</button>
+            <button class="btn btn-wa wa-cta" type="button" data-msg="agent">I Want This Agent</button>
+          </div>
+          <p class="demo-note" style="margin-top:14px">Buyers receive their own private dashboard + Android app (FB AutoPilot) with managed setup — that is why there is no public dashboard link anywhere on this page. The public proof is the Page itself: open it and see the agent&rsquo;s live posts.</p>
+        </div>
+      </div>
+      <div>
+        <div class="detail-visual" aria-hidden="true" style="margin-bottom:18px">
+          <svg viewBox="0 0 560 300">
+            <rect width="560" height="300" fill="#101828"/>
+            <rect x="36" y="30" width="488" height="240" rx="14" fill="#16233c" stroke="#22334f"/>
+            <text x="58" y="66" font-family="Archivo,sans-serif" font-size="17" font-weight="800" fill="#ffffff">FB AutoPilot — Dashboard</text>
+            <circle cx="498" cy="60" r="6" fill="#3ecf9a"/>
+            <g>
+              <rect x="58" y="84" width="140" height="58" rx="10" fill="#1b2c4c"/><text x="72" y="108" font-size="11" fill="#8fb0ff">Followers &amp; Likes</text><text x="72" y="130" font-size="15" font-weight="800" fill="#fff">Real insights</text>
+              <rect x="210" y="84" width="140" height="58" rx="10" fill="#1b2c4c"/><text x="224" y="108" font-size="11" fill="#8fb0ff">Publishing</text><text x="224" y="130" font-size="15" font-weight="800" fill="#fff">Auto + Scheduled</text>
+              <rect x="362" y="84" width="140" height="58" rx="10" fill="#1b2c4c"/><text x="376" y="108" font-size="11" fill="#8fb0ff">Comments</text><text x="376" y="130" font-size="15" font-weight="800" fill="#fff">Scan &amp; Reply</text>
+            </g>
+            <g fill="#315EFB">
+              <rect x="58" y="212" width="34" height="34" rx="5"/><rect x="104" y="196" width="34" height="50" rx="5"/><rect x="150" y="204" width="34" height="42" rx="5"/><rect x="196" y="182" width="34" height="64" rx="5"/><rect x="242" y="192" width="34" height="54" rx="5"/><rect x="288" y="172" width="34" height="74" rx="5"/><rect x="334" y="180" width="34" height="66" rx="5"/><rect x="380" y="164" width="34" height="82" rx="5"/><rect x="426" y="174" width="34" height="72" rx="5"/><rect x="472" y="158" width="34" height="88" rx="5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="detail-card">
+          <h3>Technology overview</h3>
+          <p><b>Meta Graph API</b> for publishing, comments and insights · <b>Google Gemini</b> for titles, descriptions and replies · <b>Scheduled publishing</b> inside Meta&rsquo;s official window · <b>BYOK cost model</b> — your own Gemini key, your own usage (see the Cost Model section).</p>
+          <p>The agent dashboard on this portfolio is a separate, fully static experience — it shares nothing with the real private system: no credentials, no tokens, no live data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= FLOATING WHATSAPP + TOAST ======================= -->
+<button class="wa-float wa-cta" type="button" data-msg="general" aria-label="Contact on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.25-8.24 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+  <span class="cfg-dot" data-cfg-badge>TO BE CONFIGURED</span>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONFIG — Phase 10: single configuration point for this static page.
+   Edit values here only; nothing else in the page needs to change.
+   ---------------------------------------------------------------------
+   WHATSAPP_NUMBER: *** TO BE CONFIGURED ***
+   The owner will provide the real WhatsApp number later. Leave it as ""
+   until then — every WhatsApp button will clearly show "Number to be
+   configured" and will NOT link to any number. Never invent a number.
+   When provided, set it in international format, digits only,
+   e.g. "923001234567".
+   ===================================================================== */
+var CONFIG = {
+  WHATSAPP_NUMBER: "", /* TO BE CONFIGURED — owner will provide the number */
+  WHATSAPP_MESSAGES: {
+    general: "Hello! I visited your portfolio and would like to discuss a website development project.",
+    agent:   "Hello! I explored your Facebook AI Automation Agent and would like to know more about its features and implementation."
+  },
+  PROJECT_LINKS: {
+    nexora:   "https://nexora-market-nine.vercel.app",   /* verified live */
+    fbPage:   "https://www.facebook.com/Entertaimenthubpk", /* agent proof — Page only, NEVER the private dashboard */
+    staffApp: "",  /* private client system — no public link exists */
+    novaLiving: "" /* practice project — no live link yet */
+  },
+  PROJECT_STATUS: {
+    nexora: "Live Project",
+    staffApp: "In daily use (private)",
+    novaLiving: "Practice project",
+    agent: "Live on Entertaiment Hub Page"
+  }
+};
+
+/* ---------------- View switching (project detail pages) ---------------- */
+var mainView = document.getElementById('view-main');
+function showView(name){
+  var views = document.querySelectorAll('.detail-view');
+  for (var i = 0; i < views.length; i++) views[i].hidden = true;
+  if (name === 'main'){
+    mainView.hidden = false;
+  } else {
+    mainView.hidden = true;
+    var v = document.getElementById('view-' + name);
+    if (v) v.hidden = false;
+  }
+  window.scrollTo(0, 0);
+}
+function bindClicks(selector, fn){
+  var els = document.querySelectorAll(selector);
+  for (var i = 0; i < els.length; i++){
+    els[i].addEventListener('click', function(e){ fn(this, e); });
+  }
+}
+var lastProjectId = null;
+bindClicks('[data-open-detail]', function(el){
+  var card = el.closest ? el.closest('article[id]') : null;
+  lastProjectId = card ? card.id : null;
+  showView(el.getAttribute('data-open-detail'));
+});
+bindClicks('[data-back]', function(){
+  showView('main');
+  var targetId = lastProjectId || 'projects';
+  setTimeout(function(){
+    var t = document.getElementById(targetId);
+    if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 30);
+});
+bindClicks('[data-nav="main"]', function(){ showView('main'); });
+bindClicks('[data-goto-demo]', function(){
+  showView('main');
+  setTimeout(function(){
+    var d = document.getElementById('demo');
+    if (d) d.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 30);
+});
+
+/* ---------------- Toast ---------------- */
+var toastEl = document.getElementById('toast');
+var toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 4200);
+}
+
+/* ---------------- WhatsApp CTAs (Phase 7) ---------------- */
+function initWhatsApp(){
+  var btns = document.querySelectorAll('.wa-cta');
+  var configured = CONFIG.WHATSAPP_NUMBER && CONFIG.WHATSAPP_NUMBER.length > 5;
+  for (var i = 0; i < btns.length; i++){
+    (function(btn){
+      if (!configured && !btn.querySelector('.cfg') && !btn.classList.contains('wa-float')){
+        var badge = document.createElement('span');
+        badge.className = 'cfg';
+        badge.textContent = 'Number to be configured';
+        btn.appendChild(badge);
+      }
+      btn.addEventListener('click', function(){
+        var key = btn.getAttribute('data-msg') || 'general';
+        var msg = CONFIG.WHATSAPP_MESSAGES[key] || CONFIG.WHATSAPP_MESSAGES.general;
+        if (!configured){
+          toast('WhatsApp number is to be configured — the owner will add it here soon. No number has been linked yet.');
+          return;
+        }
+        window.open('https://wa.me/' + CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+    })(btns[i]);
+  }
+  if (configured){
+    var badges = document.querySelectorAll('[data-cfg-badge]');
+    for (var j = 0; j < badges.length; j++) badges[j].style.display = 'none';
+    var note = document.getElementById('waStatusNote');
+    if (note) note.style.display = 'none';
+  }
+}
+initWhatsApp();
+
+/* =====================================================================
+   PUBLIC DEMO — 100% static. All data below is fictional sample data
+   stored locally in this page. The demo makes ZERO network calls:
+   no AI API, no Facebook API, no background requests of any kind.
+   ===================================================================== */
+var DEMO = {
+  captions: {
+    motivational: [
+      "Har subah ek naya mauqa hai. 🌅\n\nAaj ka din apne liye behtareen banayein — chhoti si koshish, bara natija.\n\n#Motivation #NewDay #SunriseBakery",
+      "Mehnat kabhi zaya nahi jati. 💪\n\nJo aaj lagaya hai, kal wahi phal dega. Lage raho!\n\n#HardWork #StayFocused"
+    ],
+    product: [
+      "Fresh out of the oven! 🥐\n\nOur butter croissants are baked at sunrise, every single day. Crisp outside, soft inside — come taste the difference.\n\n📍 Sunrise Bakery · Open till 10 PM\n#FreshBaked #Croissant #BakeryLove",
+      "Weekend special is here! 🎂\n\nChocolate fudge cake — rich, moist, unforgettable. Order before Saturday noon and get free delivery in town.\n\n#CakeLovers #WeekendSpecial"
+    ],
+    announcement: [
+      "Big news, everyone! 📢\n\nSunrise Bakery is now open on Sundays too — 8 AM to 10 PM. Your weekend breakfast just got better.\n\nThank you for growing with us! ❤️\n#Announcement #NowOpenSundays",
+      "We're hiring! 🧑‍🍳\n\nSunrise Bakery is looking for a friendly counter assistant. Visit the shop with your CV any weekday morning.\n#Jobs #JoinOurTeam"
+    ],
+    engagement: [
+      "Quick question for our foodies! 🤔\n\nChai ke saath kya best lagta hai — cake rusk ya fresh croissant?\n\nComment mein apna jawab dein, sab se zyada pasand kiye gaye jawab ko is Friday free treat milegi! 🎁\n#FoodiePoll #YourChoice",
+      "Apni pasandeeda mithaas batayein! 🍰\n\nGulab jamun, jalebi ya chocolate cake — aapki all-time favourite konsi hai?\n#SweetTooth #TellUs"
+    ],
+    behind: [
+      "Behind the scenes 🎬\n\n4 AM at Sunrise Bakery — pehla batch oven mein ja raha hai jab sheher so raha hota hai. Yehi mehnat har subah aapki table tak pohnchti hai.\n\n#BehindTheScenes #BakersLife",
+      "Dough day! 🍞\n\nAaj ka sourdough 18 ghante ki slow fermentation ke baad tayyar hai. Asli bread waqt mangti hai — aur hum waqt dete hain.\n#Sourdough #RealBread"
+    ]
+  },
+  comments: [
+    { id: 1, author: "Ayesha K.", text: "Do you deliver to Model Town? And what are your timings?", time: "12 min ago", replied: false,
+      reply: "Assalam-o-Alaikum Ayesha! 😊 Yes, we deliver to Model Town — free on orders above Rs 1,000. We're open 8 AM to 10 PM, seven days a week. Aap order yahin message karke bhi de sakti hain. Shukriya!" },
+    { id: 2, author: "Bilal R.", text: "Price of the chocolate fudge cake, please?", time: "38 min ago", replied: false,
+      reply: "Hello Bilal! The chocolate fudge cake is available in 1 lb and 2 lb sizes. Price ki latest detail ke liye hum aapko inbox mein bhej rahe hain taake koi ghalat info na mile. Cake 6 ghante pehle order karne par same-day mil jata hai. 🎂" },
+    { id: 3, author: "Fatima S.", text: "Loved the croissants yesterday! Best in town ❤️", time: "1 hr ago", replied: true,
+      reply: "Fatima, ye sun kar din ban gaya! ❤️ Croissants roz subah fresh bante hain — agli dafa coffee ke saath try kijiye ga, combo hamari taraf se khaas hai. Dobarah zaroor aaiye ga!" },
+    { id: 4, author: "PromoLinks99", text: "Earn $$$ fast, visit my profile now!!!", time: "2 hrs ago", replied: false, spam: true,
+      reply: "" },
+    { id: 5, author: "Usman T.", text: "Can I book a birthday cake for Saturday?", time: "3 hrs ago", replied: false,
+      reply: "Bilkul, Usman! 🎉 Birthday cakes Saturday ke liye book ho rahe hain. Bas design aur size bata dein — message mein photo bhej dein to bilkul waisa hi bana dein ge. Booking confirm karne ke liye advance sirf Rs 500 hai." }
+  ],
+  published: [
+    { title: "Fresh sourdough, out of the oven", type: "Photo Post", when: "Today · 9:02 AM", likes: 148, comments: 23, note: "Title & description written by AI" },
+    { title: "Morning at the bakery — 4 AM to first batch", type: "Reel", when: "Yesterday · 7:15 AM", likes: 326, comments: 41, note: "Auto-posted by the agent" },
+    { title: "Sabr aur mehnat — a note for our bakers", type: "Text Post", when: "Yesterday · 6:00 PM", likes: 97, comments: 12, note: "Scheduled post, published on time" },
+    { title: "Weekend special: chocolate fudge cake", type: "Photo Post", when: "2 days ago · 11:30 AM", likes: 214, comments: 35, note: "Title & description written by AI" }
+  ],
+  scheduled: [
+    { text: "Sunday brunch announcement — new timings post", when: "Tomorrow · 9:00 AM" },
+    { text: "Customer review highlight (with permission)", when: "Friday · 6:30 PM" },
+    { text: "New menu item teaser — guess what's coming?", when: "Saturday · 10:00 AM" }
+  ],
+  analytics: {
+    reach:    { label: "Page reach — people who saw any content", days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], values: [1240, 1480, 1320, 1890, 2140, 2680, 2310] },
+    views:    { label: "Video views across posts & Reels", days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], values: [420, 510, 468, 730, 845, 990, 862] },
+    comments: { label: "Comments received", days: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], values: [18, 24, 21, 33, 39, 47, 41] }
+  }
+};
+
+/* ---------------- Demo tabs ---------------- */
+bindClicks('.demo-tab', function(tab){
+  var tabs = document.querySelectorAll('.demo-tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-selected', 'false');
+  tab.setAttribute('aria-selected', 'true');
+  var name = tab.getAttribute('data-tab');
+  var panels = document.querySelectorAll('.demo-panel');
+  for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute('data-panel') !== name;
+});
+
+/* ---------------- Pause / resume ---------------- */
+var paused = false;
+var pauseBtn = document.getElementById('pauseBtn');
+pauseBtn.addEventListener('click', function(){
+  paused = !paused;
+  document.getElementById('agentStatusText').textContent = paused ? 'Agent: Paused' : 'Agent: Active';
+  document.getElementById('agentStatus').classList.toggle('paused', paused);
+  pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+  toast(paused ? 'Agent paused. The agent has pause / resume and a kill switch.' : 'Agent resumed.');
+});
+
+/* ---------------- Published posts ---------------- */
+function renderPublished(){
+  var html = '';
+  DEMO.published.forEach(function(p){
+    html += '<div class="post-row"><div class="meta"><b>' + p.title + '</b><span class="tag-sm">' + p.type + '</span><span>' + p.when + '</span></div>' +
+      '<p>' + p.note + ' · ♥ ' + p.likes + ' · 💬 ' + p.comments + ' comments</p></div>';
+  });
+  document.getElementById('publishedList').innerHTML = html;
+}
+renderPublished();
+
+/* ---------------- Scheduled posts ---------------- */
+function renderScheduled(){
+  var html = '';
+  DEMO.scheduled.forEach(function(s){
+    html += '<div class="post-row"><div class="meta"><span class="tag-sm warn">Scheduled</span><b>' + s.when + '</b></div><p>' + s.text + '</p></div>';
+  });
+  if (!DEMO.scheduled.length) html = '<p class="demo-note">No scheduled posts yet — add one from the Post Scheduler tab.</p>';
+  document.getElementById('scheduledList').innerHTML = html;
+}
+renderScheduled();
+
+/* ---------------- Comments ---------------- */
+function esc(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function renderComments(){
+  var html = '';
+  DEMO.comments.forEach(function(c){
+    var status = c.spam ? '<span class="tag-sm warn">Spam — agent hides these</span>'
+      : c.replied ? '<span class="tag-sm ok">Replied by agent</span>' : '<span class="tag-sm">Awaiting reply</span>';
+    var action = c.spam
+      ? '<button class="mini-btn" type="button" data-hide-comment="' + c.id + '">Hide Comment</button>'
+      : '<button class="mini-btn" type="button" data-reply-comment="' + c.id + '">Generate Reply</button>';
+    html += '<div class="comment-row" id="comment-' + c.id + '"><div class="meta"><b>' + esc(c.author) + '</b><span>' + c.time + '</span>' + status + '</div>' +
+      '<p>&ldquo;' + esc(c.text) + '&rdquo;</p>' +
+      (c.replied && c.reply ? '<p style="background:var(--surface-2);border-radius:9px;padding:10px 12px"><b>Agent reply:</b> ' + esc(c.reply) + '</p>' : '') +
+      '<div class="row-actions">' + action + '</div></div>';
+  });
+  document.getElementById('commentList').innerHTML = html;
+  bindClicks('[data-reply-comment]', function(btn){
+    var id = parseInt(btn.getAttribute('data-reply-comment'), 10);
+    var sel = document.getElementById('replyComment');
+    sel.value = String(id);
+    var tabs = document.querySelectorAll('.demo-tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-tab') === 'studio' ? 'true' : 'false');
+    var panels = document.querySelectorAll('.demo-panel');
+    for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute('data-panel') !== 'studio';
+    generateReply();
+    document.getElementById('replyResult').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  bindClicks('[data-hide-comment]', function(btn){
+    var row = document.getElementById('comment-' + btn.getAttribute('data-hide-comment'));
+    if (row){ row.style.opacity = '.45'; row.querySelector('.row-actions').innerHTML = '<span class="tag-sm warn">Hidden</span>'; }
+    toast('Spam comment hidden. The agent can hide and delete comments the same way.');
+  });
+}
+renderComments();
+
+/* ---------------- Reply generator (pre-written samples) ---------------- */
+var replySelect = document.getElementById('replyComment');
+DEMO.comments.forEach(function(c){
+  if (c.spam) return;
+  var opt = document.createElement('option');
+  opt.value = String(c.id);
+  opt.textContent = c.author + ' — "' + c.text + '"';
+  replySelect.appendChild(opt);
+});
+function generateReply(){
+  var id = parseInt(replySelect.value, 10);
+  var found = null;
+  DEMO.comments.forEach(function(c){ if (c.id === id) found = c; });
+  if (!found) return;
+  document.getElementById('replyText').textContent = found.reply;
+  document.getElementById('replyResult').hidden = false;
+}
+document.getElementById('genReplyBtn').addEventListener('click', generateReply);
+
+/* ---------------- Caption generator (pre-written samples) ---------------- */
+var captionIndex = {};
+document.getElementById('genCaptionBtn').addEventListener('click', function(){
+  var cat = document.getElementById('captionCategory').value;
+  var list = DEMO.captions[cat] || [];
+  if (!list.length) return;
+  var i = captionIndex[cat] || 0;
+  document.getElementById('captionText').textContent = list[i % list.length];
+  captionIndex[cat] = i + 1;
+  document.getElementById('captionResult').hidden = false;
+});
+
+/* ---------------- Post scheduler (demo confirmation only) ---------------- */
+document.getElementById('scheduleForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var text = document.getElementById('schedText').value.trim();
+  var whenVal = document.getElementById('schedWhen').value;
+  if (!text || !whenVal){ toast('Please write the post text and pick a date & time.'); return; }
+  var d = new Date(whenVal);
+  var nice = d.toLocaleString(undefined, { weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit' });
+  DEMO.scheduled.push({ text: esc(text), when: nice });
+  renderScheduled();
+  var box = document.getElementById('schedConfirm');
+  box.innerHTML = '<b>✓ Post scheduled successfully.</b><br>Your post was added to the <b>Scheduled</b> tab for <b>' + nice + '</b>.';
+  box.hidden = false;
+  document.getElementById('schedText').value = '';
+  toast('Post scheduled — check the Scheduled tab.');
+});
+
+/* ---------------- Analytics chart (static sample data) ---------------- */
+function drawChart(metric){
+  var data = DEMO.analytics[metric];
+  var svg = document.getElementById('demoChart');
+  var max = Math.max.apply(null, data.values);
+  var W = 640, H = 260, base = 218, top = 26, bw = 52, gap = (W - 80 - data.values.length * bw) / (data.values.length - 1);
+  var out = '';
+  out += '<line x1="40" y1="' + base + '" x2="' + (W - 20) + '" y2="' + base + '" stroke="var(--line)" stroke-width="1.5"/>';
+  data.values.forEach(function(v, i){
+    var h = Math.round((v / max) * (base - top));
+    var x = 48 + i * (bw + gap);
+    out += '<rect x="' + x + '" y="' + (base - h) + '" width="' + bw + '" height="' + h + '" rx="6" fill="var(--cobalt)"/>';
+    out += '<text x="' + (x + bw / 2) + '" y="' + (base - h - 8) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">' + v.toLocaleString() + '</text>';
+    out += '<text x="' + (x + bw / 2) + '" y="' + (base + 22) + '" text-anchor="middle" font-size="12.5" fill="var(--ink-3)">' + data.days[i] + '</text>';
+  });
+  svg.innerHTML = out;
+  document.getElementById('chartCaption').textContent = data.label + ' · Last 7 days · Total: ' + data.values.reduce(function(a,b){return a+b;},0).toLocaleString();
+  var btns = document.querySelectorAll('[data-metric]');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('primary', btns[i].getAttribute('data-metric') === metric);
+}
+bindClicks('[data-metric]', function(btn){ drawChart(btn.getAttribute('data-metric')); });
+drawChart('reach');
+</script>
+</body>
+</html>
